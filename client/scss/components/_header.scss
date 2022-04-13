@@ -1,0 +1,229 @@
+@use 'sass:math';
+@use 'sass:color';
+
+header {
+  @apply w-bg-grey-50 w-text-primary w-border-b w-border-grey-100 w-py-4 w-mb-8;
+
+  a {
+    @apply w-text-primary w-underline;
+  }
+
+  h1,
+  h2 {
+    @apply w-text-primary;
+    margin: 0;
+  }
+
+  h1 {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    &.icon:before {
+      width: 1em;
+      display: none;
+      margin-inline-end: 0.4em;
+      font-size: 1.5em;
+    }
+
+    span {
+      margin-inline-start: 0.3125rem;
+    }
+  }
+
+  .col {
+    float: left;
+    margin-inline-end: 2em;
+  }
+
+  .left {
+    float: left;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .hasform &:first-child {
+      padding-bottom: 0.5em;
+      float: none;
+    }
+  }
+
+  .right {
+    text-align: end;
+    float: right;
+  }
+
+  .search-form .icon {
+    @include svg-icon(1.3rem);
+    color: color.adjust($color-white, $lightness: -20%);
+    position: absolute;
+    top: 0.3em;
+    // Remove once we drop support for Safari 13.
+    // stylelint-disable-next-line property-disallowed-list
+    left: 0.5em;
+    inset-inline-start: 0.5em;
+  }
+
+  // For case where content below header should merge with it
+  &.merged {
+    margin-bottom: 0;
+  }
+
+  &.header-with-breadcrumb {
+    padding-top: 0;
+
+    .breadcrumb {
+      margin-bottom: 1rem;
+      padding-inline-start: math.div(
+        $desktop-nice-padding,
+        2
+      ); // rather than padding-inline-start: revert;
+    }
+  }
+
+  &.no-border {
+    border: 0;
+
+    @include media-breakpoint-down(xs) {
+      // To all hamburger menu to be visible
+      padding-inline-start: 1.6em;
+      padding-inline-end: 1.6em;
+      padding-top: 11px;
+
+      .nice-padding {
+        margin-inline-start: -$desktop-nice-padding;
+      }
+    }
+  }
+
+  &.merged.no-border {
+    padding-bottom: 0;
+  }
+
+  &.no-v-padding {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .button {
+    background-color: $color-teal-darker;
+
+    &:hover {
+      background-color: $color-teal-dark;
+    }
+  }
+
+  label {
+    @include visuallyhidden();
+  }
+
+  input[type='text'],
+  select {
+    border-width: 0;
+
+    &:focus {
+      background-color: $color-white;
+    }
+  }
+
+  .error-message {
+    color: inherit;
+  }
+
+  .fields {
+    margin-top: -0.5em;
+
+    li {
+      padding-bottom: 0;
+    }
+
+    .field {
+      padding: 0;
+    }
+  }
+
+  .field-content {
+    width: auto;
+    padding: 0;
+  }
+
+  .last-updated {
+    ul {
+      padding: 0;
+    }
+
+    li {
+      display: inline;
+      margin-inline-end: 2em;
+    }
+
+    .avatar.small {
+      margin-inline-start: 0;
+    }
+
+    a {
+      font-weight: bold;
+    }
+  }
+}
+
+// Media for Windows High Contrast
+@media (forced-colors: $media-forced-colours) {
+  header .field-content {
+    border: 0.1em solid $system-color-link-text;
+  }
+}
+
+@include media-breakpoint-up(sm) {
+  header {
+    .left {
+      float: left;
+      margin-inline-end: 0;
+
+      &:first-child {
+        padding-bottom: 0;
+        float: left;
+      }
+    }
+
+    .second {
+      clear: none;
+
+      .right,
+      .left {
+        float: right;
+      }
+    }
+
+    h1.icon:before {
+      display: inline-block;
+    }
+
+    .col3 {
+      @include column(3);
+    }
+
+    .col3.actionbutton {
+      width: auto;
+    }
+
+    .col6 {
+      @include column(6);
+    }
+
+    .col9 {
+      @include column(9);
+    }
+  }
+}
+
+.header-title {
+  @include media-breakpoint-down(xs) {
+    padding-inline-start: $mobile-nav-indent;
+  }
+
+  &-icon {
+    @include svg-icon();
+    margin-inline-end: 0.5em;
+  }
+}
