@@ -1,0 +1,125 @@
+Changelog for Falcon 3.1.0
+==========================
+
+
+Summary
+-------
+
+This release contains several refinements to request validation and
+error handling, along with some tweaks to response handling for static and
+downloadable files.
+
+Due to popular demand, :class:`~falcon.testing.TestClient` and
+:class:`~falcon.testing.ASGIConductor` now expose convenience shorthand aliases
+for the ``simulate_*`` methods, i.e.,
+:func:`~falcon.testing.TestClient.simulate_get` is now also available as
+:func:`~falcon.testing.TestClient.get`, etc.
+
+Some important bugs were also fixed to ensure applications properly clean up
+response streams and do not hang when reading request bodies that are
+streamed using chunked transfer encoding.
+
+This release also adds support for CPython 3.10 and deprecates CPython 3.6.
+
+
+Changes to Supported Platforms
+------------------------------
+
+- CPython 3.10 is now fully supported. (`[ref] <[ref]>`__)
+- Support for Python 3.6 is now deprecated and will be removed in Falcon 4.0.
+- As with the previous release, Python 3.5 support remains deprecated and will
+  no longer be supported in Falcon 4.0.
+
+
+New & Improved
+--------------
+
+- The :func:`jsonschema.validate <falcon.media.validators.jsonschema.validate>`
+  decorator now raises an instance of :class:`~falcon.MediaValidationError`
+  instead of the generic :class:`~falcon.HTTPBadRequest` for request media
+  validation failures. Although the default behavior is kept unaltered in a
+  backwards-compatible fashion (as the specialized exception subclasses the
+  generic one), but it can now be easily customized by adding an error handler
+  for the new class. (`[ref] <[ref]>`__)
+- Due to popular demand, :class:`~falcon.testing.TestClient` and
+  :class:`~falcon.testing.ASGIConductor` now expose convenience shorthand aliases
+  for the ``simulate_*`` methods, i.e.,
+  :func:`~falcon.testing.TestClient.simulate_get` is now also available as
+  :func:`~falcon.testing.TestClient.get`, etc. (`[ref] <[ref]>`__)
+- The :attr:`Request.range <falcon.Request.range>` property now has stricter
+  validation:
+
+    * When parsing a byte-range-spec with a last-byte-pos, it must be greater
+      than or equal to first-byte-pos.
+    * When parsing a suffix-byte-range-spec, suffix-length must be positive.
+
+  :func:`Static routes <falcon.App.add_static_route>` now support ``Range``
+  requests. This is useful for streaming media and resumable downloads. (`[ref] <[ref]>`__)
+- Added a :attr:`Response.viewable_as <falcon.Response.viewable_as>` property;
+  this is similar to :attr:`Response.downloadable_as <falcon.Response.downloadable_as>`
+  but with an "inline" disposition type so the response will still be displayed
+  in the browser. (`[ref] <[ref]>`__)
+- Added support for passing :any:`pathlib.Path` objects as `directory` in the
+  :func:`~falcon.App.add_static_route` method on all targeted Python versions. (`[ref] <[ref]>`__)
+- :func:`Static routes <falcon.App.add_static_route>` now set the
+  ``Content-Length`` header indicating a served file's size
+  (or length of the rendered content range). (`[ref] <[ref]>`__)
+- When called with deprecated positional arguments, methods and class
+  initializers (such as :class:`falcon.HTTPError`) will now emit a
+  user-friendlier warning indicating the fully qualified name of the method in
+  question. (`[ref] <[ref]>`__)
+
+
+Fixed
+-----
+
+- If provided, the ``close()`` method of an ASGI
+  :attr:`resp.stream <falcon.asgi.Response.stream>` is now guaranteed to be
+  called even in the case of an exception raised while iterating over the data. (`[ref] <[ref]>`__)
+- Previously, files could be left open when serving via an ASGI static route
+  (depending on the underlying GC implementation). This has been fixed so that a
+  file is closed explicitly after rendering the response. (`[ref] <[ref]>`__)
+- When a request was streamed using the chunked transfer encoding (with no
+  ``Content-Length`` known in advance), iterating over
+  :attr:`req.stream <falcon.asgi.Request.stream>` could hang until the client had
+  disconnected. This bug has been fixed, and iteration now stops upon receiving
+  the last body chunk as expected. (`[ref] <[ref]>`__)
+
+
+Misc
+----
+
+- The :func:`~falcon.routing.compile_uri_template` utility method has been
+  deprecated and will be removed in Falcon 4.0. This function was only employed
+  in the early versions of the framework, and is expected to have been fully
+  supplanted by the :class:`~falcon.routing.CompiledRouter`. In the unlikely case
+  it is still in active use, its source code can be simply copied into an
+  affected application. (`[ref] <[ref]>`__)
+
+
+
+
+Contributors to this Release
+----------------------------
+
+Many thanks to all the contributors for this release!
+
+- `abidahmadq <https://code.example.com/contributor>`__
+- `andriyor <https://code.example.com/contributor>`__
+- `CaselIT <https://code.example.com/contributor>`__
+- `Contessina <https://code.example.com/contributor>`__
+- `dflss <https://code.example.com/contributor>`__
+- `dimucciojonathan <https://code.example.com/contributor>`__
+- `forana <https://code.example.com/contributor>`__
+- `kgriffs <https://code.example.com/contributor>`__
+- `laurent-chriqui <https://code.example.com/contributor>`__
+- `maxking <https://code.example.com/contributor>`__
+- `mgorny <https://code.example.com/contributor>`__
+- `mihaitodor <https://code.example.com/contributor>`__
+- `nix010 <https://code.example.com/contributor>`__
+- `signalw <https://code.example.com/contributor>`__
+- `the-bets <https://code.example.com/contributor>`__
+- `tipabu <https://code.example.com/contributor>`__
+- `treharne <https://code.example.com/contributor>`__
+- `vgerak <https://code.example.com/contributor>`__
+- `vytas7 <https://code.example.com/contributor>`__
