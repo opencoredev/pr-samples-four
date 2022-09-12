@@ -1,0 +1,605 @@
+                        Apache Commons CSV
+                        Version 1.9.0
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.9.0 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+Commons CSV requires at least Java 8.
+
+The Apache Commons CSV library provides a simple interface for reading and writing CSV files of various types.
+
+Feature and bug fix release (Java 8)
+
+Changes in this version include:
+
+NEW FEATURES
+============
+
+o [ref]:  Make CSVRecord#toList() public. Thanks to Michael Wyraz, Gary Gregory.
+o           Add CSVRecord#stream(). Thanks to Gary Gregory.
+o           Add CSVParser#stream(). Thanks to Gary Gregory.
+o [ref]:  Make the method CSVRecord.putIn(Map) public. Thanks to Gaurav Agarwal, M. Steiger, Gary Gregory.
+o           Add test cases for CSVRecord with get(Enum) and toString. [ref]. Thanks to dota17.
+o           Add and use CSVFormat.Builder, deprecated CSVFormat#with methods, based on [ref]. Thanks to Gary Gregory, dota17.
+o [ref]:  Add support for String delimiters [ref]. Thanks to Gary Gregory, dota17.
+
+FIXED BUGS
+==========
+
+o           Replace FindBugs with SpotBugs [ref]. Thanks to Amey Jadiye.
+o           Javadoc typo in CSVFormat let's -> lets [ref]. Thanks to Chen.
+o [ref]:  CSVFormat.printWithEscapes throws StringIndexOutOfBoundsException when value is Reader [ref]. Thanks to Chen.
+o           Improve CSVFormat test coverage [ref]. Thanks to Chen.
+o           Fix CSVFileParserTest.java to allow for a null return value from record.getComment() [ref]. Thanks to Chen.
+o           Improve test coverage in CSVFormatTest [ref]. Thanks to Chen.
+o           Removed invalid Javadoc markup for CSVFormat EXCEL [ref]. Thanks to Chen.
+o           Improve CSVRecord and CSVPrinter code coverage [ref]. Thanks to Chen.
+o           Improve lexer and token coverage [ref]. Thanks to Chen.
+o [ref]:  CSVFormat.format trims last delimiter if the delimiter is a white space [ref]. Thanks to Alpesh Kulkarni, Chen.
+o           Replace org.apache.commons.csv.Assertions.notNull() with Objects.requireNonNull(). Thanks to Gary Gregory.
+o [ref]:  Line number is not proper at EOF. Thanks to Kranthi, Gary Gregory, Brent Worden, dota17.
+o [ref]:  Parser iterates over the last CSV Record twice. Thanks to Rodolfo Duldulao, Rodolfo Duldulao, Michael Vitz, dota17.
+o [ref]:  Minor improvements [ref], [ref], [ref]. Thanks to Arturo Bernal.
+o [ref]:  Add possibility to use ResultSet header meta data as CSV header [ref]. Thanks to Emmanuel Bourg, Benedikt Ritter, shivakrishnaah, Gary Gregory.
+o [ref]:  Add test cases for withIgnoreSurroundingSpaces() and withTrim() [ref]. Thanks to dota17.
+o           Update CSVParser.parse(File, Charset, CSVFormat) from IO to NIO. Thanks to Gary Gregory.
+o [ref]:  Missing separator with print(object) followed by printRecord(Object[]) [ref]. Thanks to Amar Prakash Pandey.
+o [ref]:  Fix EOL checking for read array in ExtendedBufferedReader [ref]. Thanks to Alexander Bondarev, Benedikt Ritter, Gary Gregory, Chen.
+o [ref]:  Print from Reader with embedded quotes generates incorrect output [ref]. Thanks to Jason A. Guild, Gary Gregory.
+o           Replace JUnit assert by simpler but equivalent calls. [ref]. Thanks to Arturo Bernal.
+o           Update gitignore to ignore idea and vscode [ref]. Thanks to Seth Falco.
+o [ref]:  Update CSVBenchmark [ref]. Thanks to belugabehr.
+o [ref]:  Remove Whitespace Check Determines Delimiter Twice [ref]. Thanks to belugabehr.
+o [ref]:  Document and Automate CSV Benchmark Harness [ref]. Thanks to belugabehr.
+o [ref]:  Optimize Lexer Delimiter Check for One Character Delimiter [ref]. Thanks to belugabehr.
+o           SpotBugs Error: Medium: org.apache.commons.csv.CSVParser.getHeaderNames() may expose internal representation by returning CSVParser.headerNames [org.apache.commons.csv.CSVParser] At CSVParser.java:[line 599] EI_EXPOSE_REP. Thanks to Gary Gregory.
+o           SpotBugs Error: Medium: new org.apache.commons.csv.CSVParser(Reader, CSVFormat, long, long) may expose internal representation by storing an externally mutable object into CSVParser.format [org.apache.commons.csv.CSVParser] At CSVParser.java:[line 433] EI_EXPOSE_REP2. Thanks to Gary Gregory.
+o           SpotBugs Error: Medium: new org.apache.commons.csv.CSVParser(Reader, CSVFormat, long, long) may expose internal representation by storing an externally mutable object into CSVParser.headerMap [org.apache.commons.csv.CSVParser] At CSVParser.java:[line 437] EI_EXPOSE_REP2. Thanks to Gary Gregory.
+o           SpotBugs Error: Medium: new org.apache.commons.csv.CSVParser(Reader, CSVFormat, long, long) may expose internal representation by storing an externally mutable object into CSVParser.headerNames [org.apache.commons.csv.CSVParser] At CSVParser.java:[line 438] EI_EXPOSE_REP2. Thanks to Gary Gregory.
+o           SpotBugs Error: Medium: new org.apache.commons.csv.CSVPrinter(Appendable, CSVFormat) may expose internal representation by storing an externally mutable object into CSVPrinter.format [org.apache.commons.csv.CSVPrinter] At CSVPrinter.java:[line 100] EI_EXPOSE_REP2. Thanks to Gary Gregory.
+o [ref]:  Formalize PerformanceTest [ref]. Thanks to belugabehr.
+o [ref]:  Reuse Buffers in Lexer for Delimiter Detection [ref]. Thanks to belugabehr.
+o [ref]:  Cleanup and Document Performance Test Harness [ref]. Thanks to belugabehr.
+o [ref]:  Update buffer position when reading line comment [ref]. Thanks to belugabehr.
+
+CHANGES
+=======
+
+o           Update org.junit.jupiter:junit-jupiter from 5.6.0 to 5.7.0, [ref] [ref] Thanks to Gary Gregory.
+o           Update tests from Apache Commons Lang 3.9 to 3.12.0. Thanks to Gary Gregory.
+o           Update tests from commons-io:commons-io 2.6 to 2.11.0, [ref]. Thanks to Gary Gregory.
+o           Bump actions/checkout from v1 to v2.3.4, [ref], [ref], [ref]. Thanks to Dependabot.
+o           Bump commons-parent from 50 to 51 [ref]. Thanks to Dependabot.
+o           Bump tests from opencsv from 3.1 to 5.5.1 [ref], [ref], [ref]. Thanks to Dependabot, Gary Gregory.
+o           Update tests from super-csv from 2.2.1 to 2.4.0 [ref]. Thanks to Gary Gregory.
+o           Bump build actions/setup-java from v1.4.0 to v2, [ref], [ref]. Thanks to Dependabot, Gary Gregory.
+o           Bump maven-pmd-plugin from 3.13.0 to 3.14.0 [ref]. Thanks to Dependabot.
+o           Bump tests from org.mockito:mockito-core 3.2.4 -> 3.11.2; [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Gary Gregory, Dependabot.
+o           Bump actions/cache from v2 to v2.1.6 [ref], [ref]. Thanks to Dependabot.
+o           Bump maven-checkstyle-plugin from 3.0.0 to 3.1.2 [ref]. Thanks to Gary Gregory, Dependabot.
+o           Bump checkstyle from 8.29 to 8.44. Thanks to Gary Gregory.
+o           Bump junit-jupiter from 5.7.0 to 5.8.0-M1 [ref], [ref]. Thanks to Dependabot, Gary Gregory.
+o           Bump commons.jacoco.version from 0.8.5 to 0.8.7 (Java 16). Thanks to Dependabot.
+o           Bump commons.spotbugs.version from 4.0.4 to 4.3.0 (Java 16). Thanks to Dependabot.
+o           Bump maven-javadoc-plugin from 3.2.0 to 3.3.0. Thanks to Gary Gregory.
+o           Bump jmh-generator-annprocess from 1.5.2 to 1.32 [ref]. Thanks to Dependabot.
+o           Bump PMD core from 6.29.0 to 6.36.0. Thanks to Dependabot.
+o           Bump biz.aQute.bnd:biz.aQute.bndlib from 5.1.2 to 5.3.0. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Download page: https://commons.apache.org/proper/commons-csv/download_csv.cgi
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.8
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.8 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+Commons CSV requires at least Java 8.
+
+This release fixes serialization compatibility of CSVRecord with versions 1.0 to 1.6. New fields added since 
+1.7 are not serialized. Support for Serializable is scheduled to be removed in version 2.0.
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  Add CSVRecord.isSet(int) method [ref]. Thanks to 0x100.
+
+FIXED BUGS
+============
+
+o [ref]:  Char escape doesn't work properly with quoting. Thanks to Mateusz Zakarczemny.
+o [ref]:  Test case failures following CSVFormat#equals() update.
+o [ref]:  CSVFormat withTrim() and withIgnoreSurroundingSpaces() need better docs.
+o [ref]:  CSVFormat equals() and hashCode() don't use all fields.
+o [ref]:  CSVFormat#validate() does not account for allowDuplicateHeaderNames [ref]. Thanks to LuckyIlam, Gary Gregory.
+o [ref]:  Post 1.7 release fixes. Thanks to Alex Herbert.
+o [ref]:  Upgrade test framework to JUnit 5 Jupiter [ref], [ref]. Thanks to Alex Herbert.
+o [ref]:  A single empty header is allowed when not allowing empty column headers. [ref]. Thanks to Alex Herbert, Gary Gregory.
+o [ref]:  CSVRecord is not Serializable. Thanks to Alex Herbert.
+o           Use test scope for supercsv [ref]. Thanks to Alex Herbert.
+
+CHANGES
+=========
+
+o           Update tests from H2 1.4.199 to 1.4.200. Thanks to Gary Gregory.
+o           Update tests from Hamcrest 2.1 to 2.2. Thanks to Gary Gregory.
+o           Update tests from Mockito 3.1.0 to 3.2.4. Thanks to Gary Gregory.
+o           Fix typos in site and test [ref]. Thanks to Chen.
+o           Fix typo performance test [ref]. Thanks to Chen.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Download page: https://commons.apache.org/proper/commons-csv/download_csv.cgi
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.7
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.7 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+Feature and bug fix release (Java 8)
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  Add predefined CSVFormats for printing MongoDB CSV and TSV. Thanks to Gary Gregory.
+o [ref]:  Add support for java.sql.Clob. Thanks to Roberto Benedetti, Gary Gregory.
+o [ref]:  Cannot get headers in column order from CSVRecord. Thanks to Gary Gregory, Dave Moten.
+
+FIXED BUGS
+============
+
+o [ref]:  Fix escape character for POSTGRESQL_TEXT and POSTGRESQL_CSV formats. Thanks to Jurrie Overgoor.
+o [ref]:  Site link "Source Repository" does not work. Thanks to Jurrie Overgoor, Gary Gregory.
+o [ref]:  Escape quotes in CLOBs [ref]. Thanks to Stephen Olander-Waters.
+
+CHANGES
+=========
+
+o [ref]:  Update to Java 8. Thanks to Gary Gregory.
+o           Update tests from H2 1.4.198 to 1.4.199. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Download it from https://commons.apache.org/proper/commons-csv/download_csv.cgi
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.6
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.6 version of
+Apache Commons CSV. Commons CSV reads and writes files in variations of the
+Comma Separated Value (CSV) format.
+
+CSV requires at least Java 7.
+
+The Apache Commons CSV library provides a simple interface for reading and
+writing CSV files of various types.
+
+Feature and bug fix release.
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  Add autoFlush option for CsvPrinter. PR [ref].
+            Thanks to Korolyov Alexei.
+o [ref]:  Add API org.apache.commons.csv.CSVFormat.withSystemRecordSeparator().
+            Thanks to Gary Gregory.
+
+FIXED BUGS
+============
+
+o [ref]:  The behavior of quote char using is not similar as Excel does when
+            the first string contains CJK char(s). Thanks to Zhang Hongda.
+o [ref]:  Don't quote cells just because they have UTF-8 encoded characters.
+            Thanks to Andrew Pennebaker.
+o [ref]:  Inconsistency between Javadoc of CSVFormat DEFAULT EXCEL.
+            Thanks to Samuel Martin.
+o [ref]:  Create CSVFormat.ORACLE preset. Thanks to Gary Gregory.
+o [ref]:  Some multi-iterator parsing peek sequences incorrectly consume
+            elements. Thanks to David Warshaw.
+o [ref]:  Parse method should avoid creating a redundant BufferedReader.
+            Thanks to Anson Schwabecher.
+
+CHANGES
+=========
+
+o [ref]:  Add more documentation to CSVPrinter.
+
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.5
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.5 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+CSV requires at least Java 7.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+Feature and bug fix release
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  CSVParser: Add factory method accepting InputStream. Thanks to Peter Holzwarth, Gary Gregory.
+o [ref]:  Add convenience API CSVFormat.print(File, Charset). Thanks to Gary Gregory.
+o [ref]:  Add convenience API CSVFormat.print(Path, Charset). Thanks to Gary Gregory.
+o [ref]:  Add convenience API CSVParser.parse(Path, Charset, CSVFormat). Thanks to Gary Gregory.
+o [ref]:  Add convenience API CSVFormat#printer() to print to System.out. Thanks to Gary Gregory.
+o [ref]:  Provide a CSV Format for printing PostgreSQL CSV and Text formats. Thanks to Gary Gregory.
+o [ref]:  Adding a placeholder in the Lexer and CSV parser to store the end-of-line string. Thanks to Nitin Mahendru, Gary Gregory.
+
+FIXED BUGS
+============
+
+o [ref]:  withNullString value is printed without quotes when QuoteMode.ALL is specified; add QuoteMode.ALL_NON_NULL. PR [ref]. Thanks to Richard Wheeldon, Kai Paroth.
+o [ref]:  Fix outdated comments about FileReader in CSVParser [ref]. Thanks to Marc Prud'hommeaux.
+o [ref]:  Fix incorrect method name 'withFirstRowAsHeader' in user guide. Thanks to Matthias Wiehl.
+o [ref]:  Negative numeric values in the first column are always quoted in minimal mode. Thanks to Gary Gregory, Michael Graessle, Adrian Bridgett.
+
+CHANGES
+=========
+
+o [ref]: Update platform requirement from Java 6 to 7. Thanks to Gary Gregory.
+o [ref]: Do not use RuntimeException in CSVParser.iterator().new Iterator() {...}.getNextRecord(). Thanks to Benedikt Ritter, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.4
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.4 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+CSV requires at least Java 6.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+Feature and bug fix release
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  Allow some printing operations directly from CSVFormat. Thanks to Gary Gregory.
+
+
+CHANGES
+=========
+
+o [ref]:  Make CSVPrinter.print(Object) GC-free. Thanks to Gary Gregory.
+o [ref]:  Drop ferc.gov tests.  
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.3
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.3 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+CSV requires at least Java 6.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+Feature and bug fix release.
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  Add shortcut method for using first record as header to CSVFormat.
+o [ref]:  Add withHeader(Class? extends Enum>) to CSVFormat.
+o [ref]:  Add IgnoreCase option for accessing header names. Thanks to Yamil Medina.
+o [ref]:  The null string should be case-sensitive when reading records. Thanks to Gary Gregory.
+o [ref]:  Support for ignoring trailing delimiter. Thanks to Gary Gregory, Chris Jones.
+o [ref]:  Support trimming leading and trailing blanks. Thanks to Gary Gregory.
+o [ref]:  Create default formats for Informix UNLOAD and UNLOAD CSV. Thanks to Gary Gregory.
+
+FIXED BUGS
+============
+
+o [ref]:  CSVFormat.nullString should not be escaped. Thanks to Gary Gregory, cornel creanga.
+o [ref]:  CSVFormat.MYSQL nullString should be "\N". Thanks to Gary Gregory, cornel creanga.
+o [ref]:  Fix Javadoc to say CSVFormat with() methods return a new CSVFormat. Thanks to Gary Gregory, Kristof Meixner, Emmanuel Bourg.
+
+CHANGES
+============
+
+o [ref]:  Comment line hides next record; update Javadoc to make behavior clear. Thanks to Rene.
+o [ref]:  CSVPrinter doesn't skip creation of header record if skipHeaderRecord is set to true. Thanks to Wren.
+
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.2
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.2 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+CSV requires at least Java 6.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+Feature and bug fix release
+
+Changes in this version include:
+
+NEW FEATURES
+==============
+
+o [ref]:  Add enum CSVFormat.Predefined that contains the default CSVFormat values.
+
+FIXED BUGS
+============
+
+o [ref]:  CSVFormat.with* methods clear the header comments. Thanks to Frank Ulbricht.
+o [ref]:  Incorrect Javadoc on QuoteMode.NONE. Thanks to Jason Steenstra-Pickens.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Have fun!
+-Apache Commons CSV team
+
+------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.1
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.1 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+CSV requires at least Java 6.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+This is our second release.
+
+Changes in this version include:
+
+New features:
+o [[ref]] Add CSVFormat#with 0-arg methods matching boolean arg methods. 
+o [[ref]] Save positions of records to enable random access. Thanks to Holger Stratmann. 
+o [[ref]] CSVPrinter.printRecord(ResultSet) with metadata. 
+
+Fixed Bugs:
+o [[ref]] QuoteMode.NON_NUMERIC doesn't work with CSVPrinter.printRecords(ResultSet). Thanks to Damjan Jovanovic. 
+o [[ref]] CSVFormat#withHeader doesn't work well with #printComment, add withHeaderComments(String...). Thanks to Sergei Lebedev. 
+o [[ref]] CSVFormat.EXCEL should ignore empty header names. 
+o [[ref]] Incorrect Javadoc referencing org.apache.commons.csv.CSVFormat withQuote(). Thanks to Sascha Szott. 
+
+Changes:
+o [[ref]] Improve toString() implementation of CSVRecord. Thanks to Kalyan. 
+o [[ref]] Unified parameter validation. Thanks to wu wen. 
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Have fun!
+-Apache Commons CSV team
+
+-------------------------------------------------------------------------------
+
+                        Apache Commons CSV
+                        Version 1.0
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.0 version of Apache Commons CSV.
+Commons CSV reads and writes files in variations of the Comma Separated Value (CSV) format.
+
+CSV requires at least Java 6.0.
+
+The Apache Commons CSV library provides a simple interface for reading and writing
+CSV files of various types.
+
+First release
+
+Changes in this version include:
+
+NEW FEATURES
+============
+
+o [ref]:  IllegalArgumentException thrown when the header contains duplicate names when the column names are empty.
+            Thanks to Sebastian Hardt.
+o [ref]:  CSVFormat#withHeader doesn't work with CSVPrinter Thanks to Sergei Lebedev.
+o [ref]:  CSVFormat is missing a print(...) method Thanks to Sergei Lebedev.
+o [ref]:  Add Map conversion API to CSVRecord
+o [ref]:   Keep track of record number
+o [ref]:   Need a way to extract parsed headers, e.g. for use in formatting
+            output
+o [ref]:   Header support
+o [ref]:   Predefined format for MYSQL
+
+FIXED BUGS
+==========
+
+o [ref]:  No longer works with Java 6
+o [ref]:  NullPointerException when empty header string and and null string of "".
+            Thanks to Mike Lewis.
+o [ref]:  CSVRecord.toMap() throws NPE on formats with no
+            headers. Thanks to Enrique Lara.
+o [ref]:  Check whether ISE/IAE are being used appropriately
+o [ref]:  CSVFormat constructor should reject a header array with duplicate
+            entries
+o [ref]:  HeaderMap is inconsistent when it is parsed from an input with
+            duplicate columns names
+o [ref]:  CSVRecord.toMap() fails if row length shorter than header length
+o [ref]:  CSVFormat.format allways append null
+o [ref]:  CSVParser: getHeaderMap throws NPE
+o [ref]:   CSVRecord does not verify that the length of the header mapping
+            matches the number of values
+o [ref]:   Confusing semantic of the ignore leading/trailing spaces parameters
+o [ref]:   CSVFormat describes itself as immutable, but it is not - in
+            particular it is not thread-safe
+o [ref]:   Endless loops in CSV parser
+o [ref]:   NullPointerException in CSVPrinter.print()/println()
+o [ref]:   Excel strategy uses wrong separator
+
+CHANGES
+=======
+
+o [ref]:  Validate format parameters in constructor
+o [ref]:   Lots of possible changes Thanks to Bob Smith.
+o [ref]:   Use Character instead of char for char fields except delimiter
+o [ref]:   Revert Builder implementation in CSVFormat
+o [ref]:   Allow the handling of NULL values
+o [ref]:   Use the Builder pattern for CSVFormat
+o [ref]:   Clarify comment handling
+o [ref]:   CSVParser.nextValue() seems pointless
+o [ref]:   Allow the String value for null to be customized for the CSV
+            printer
+o [ref]:   Not possible to create a CSVFormat from scratch
+o [ref]:   Lexer should only use char fields
+o [ref]:   Add convenience methods to CSVLexer
+o [ref]:   Is CharBuffer really needed, now that StringBuilder is available?
+o [ref]:   Replace while(true)-loop in CSVParser.getRecord with do-while-loop
+o [ref]:   CSVPrinter overhaul
+o [ref]:   CSVStrategy has modifiable public static variables Thanks to Bob Smith.
+o [ref]:   Reduce visibility of methods in internal classes
+o [ref]:   ExtendedBufferedReader does too much
+o [ref]:   Decide whether to keep the csv.writer subpackage
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-csv/changes-report.html
+
+For complete information on Apache Commons CSV, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Apache Commons CSV website:
+
+https://commons.apache.org/proper/commons-csv/
+
+Have fun!
+-Apache Commons CSV team
+
