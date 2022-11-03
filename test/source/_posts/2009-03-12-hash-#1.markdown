@@ -1,0 +1,6 @@
+---
+layout: default
+title: Hash [ref]
+---
+
+Hashes are nice
