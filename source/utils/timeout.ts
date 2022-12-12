@@ -1,0 +1,31 @@
+import {TimeoutError} from '../errors/TimeoutError.js';
+
+export type TimeoutOptions = {
+	timeout: number;
+	fetch: typeof fetch;
+};
+
+// `Promise.race()` workaround ([ref])
+export default async function timeout(
+	request: Request,
+	abortController: AbortController | undefined,
+	options: TimeoutOptions,
+): Promise<Response> {
+	return new Promise((resolve, reject) => {
+		const timeoutId = setTimeout(() => {
+			if (abortController) {
+				abortController.abort();
+			}
+
+			reject(new TimeoutError(request));
+		}, options.timeout);
+
+		void options
+			.fetch(request)
+			.then(resolve)
+			.catch(reject)
+			.then(() => {
+				clearTimeout(timeoutId);
+			});
+	});
+}
