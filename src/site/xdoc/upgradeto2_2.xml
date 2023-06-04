@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements.  See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License.  You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<document>
+ <properties>
+  <title>2.2 Release Notes</title>
+  <author email="dev@commons.apache.org">Commons Documentation Team</author>
+ </properties>
+<body>
+
+<section name="Lang 2.2 Release Notes">
+<p>
+These are the release notes and advice for upgrading Commons-Lang from
+version 2.1 to version 2.2.
+<source>
+INTRODUCTION:
+
+This document contains the release notes for the 2.2 version of Apache Jakarta Commons Lang.
+Commons Lang is a set of utility functions and reusable components that
+should be of use in any Java environment.
+
+INCOMPATIBLE CHANGES WITH VERSION 2.1:
+
+- None
+
+DEPRECATIONS FROM 2.1 to 2.2:
+
+- None
+
+BUG FIXES IN 2.2:
+
+<a href="https://code.example.com/ref">LANG-2</a>    javadoc example for StringUtils.splitByWholeSeparator incorrect
+<a href="https://code.example.com/ref">LANG-3</a>    PADDING array in StringUtils overflows on '\uffff'
+<a href="https://code.example.com/ref">LANG-10</a>   [patch] ClassUtils.primitiveToWrapper and Void
+<a href="https://code.example.com/ref">LANG-21</a>   escapeXML() -&gt; Not escaping low characters
+<a href="https://code.example.com/ref">LANG-25</a>   DurationFormatUtils.formatDurationISO() javadoc is missing T in duration string between date and time part
+<a href="https://code.example.com/ref">LANG-37</a>   unit test for org.apache.commons.lang.text.StrBuilder
+<a href="https://code.example.com/ref">LANG-42</a>   EqualsBuilder.append(Object[], Object[]) crashes with a NullPointerException if an element of the first array is null
+<a href="https://code.example.com/ref">LANG-45</a>   StrBuilderTest#testReplaceStringString fails.
+<a href="https://code.example.com/ref">LANG-50</a>   Replace Clover with Cobertura
+<a href="https://code.example.com/ref">LANG-59</a>   DateUtils.truncate method is buggy when dealing with DST switching hours
+<a href="https://code.example.com/ref">LANG-100</a>  RandomStringUtils.random() family of methods create invalid Unicode sequences
+<a href="https://code.example.com/ref">LANG-105</a>  ExceptionUtils goes into infinite loop in getThrowables is throwable.getCause() == throwable
+<a href="https://code.example.com/ref">LANG-106</a>  StringUtils#getLevenshteinDistance() performance is sub-optimal
+<a href="https://code.example.com/ref">LANG-112</a>  Wrong length check in StrTokenizer.StringMatcher
+<a href="https://code.example.com/ref">LANG-117</a>  FastDateFormat: wrong format for date "01.01.1000"
+<a href="https://code.example.com/ref">LANG-122</a>  EscapeUtil.escapeHtml() should clarify that it does not escape ' chars to &apos;
+<a href="https://code.example.com/ref">LANG-123</a>  Unclear javadoc for DateUtils.iterator()
+<a href="https://code.example.com/ref">LANG-127</a>  Minor tweak to fix of bug # 26616
+<a href="https://code.example.com/ref">LANG-130</a>  Memory "leak" in StringUtils
+<a href="https://code.example.com/ref">LANG-140</a>  DurationFormatUtils.formatPeriod() returns the wrong result
+<a href="https://code.example.com/ref">LANG-141</a>  Fraction.toProperString() returns -1/1 for -1
+<a href="https://code.example.com/ref">LANG-148</a>  Performance modifications on StringUtils.replace
+<a href="https://code.example.com/ref">LANG-150</a>  StringEscapeUtils.unescapeHtml skips first entity after standalone ampersand
+<a href="https://code.example.com/ref">LANG-152</a>  DurationFormatUtils.formatDurationWords "11 &lt;units&gt;" gets converted to "11 &lt;unit&gt;"
+<a href="https://code.example.com/ref">LANG-259</a>  ValuedEnum.compareTo(Object other) not typesafe - it easily could be...
+<a href="https://code.example.com/ref">LANG-261</a>  Error in an example in the javadoc of the StringUtils.splitPreserveAllTokens() method
+<a href="https://code.example.com/ref">LANG-264</a>  ToStringBuilder/HashCodeBuilder javadoc code examples
+<a href="https://code.example.com/ref">LANG-271</a>  LocaleUtils test fails under Mustang
+<a href="https://code.example.com/ref">LANG-272</a>  Minor build and checkstyle changes
+<a href="https://code.example.com/ref">LANG-277</a>  Javadoc errors on StringUtils.splitPreserveAllTokens(String, char)
+<a href="https://code.example.com/ref">LANG-278</a>  javadoc for StringUtils.removeEnd is incorrect
+
+IMPROVEMENTS IN 2.2:
+
+<a href="https://code.example.com/ref">LANG-159</a>  Add WordUtils.getInitials(String)
+<a href="https://code.example.com/ref">LANG-161</a>  Add methods and tests to StrBuilder
+<a href="https://code.example.com/ref">LANG-162</a>  replace() length calculation improvement
+<a href="https://code.example.com/ref">LANG-165</a>  parseDate with TimeZone
+<a href="https://code.example.com/ref">LANG-166</a>  New interpolation features
+<a href="https://code.example.com/ref">LANG-169</a>  Implementation of escape/unescapeHtml methods with Writer
+<a href="https://code.example.com/ref">LANG-176</a>  CompareToBuilder excludeFields for reflection method
+<a href="https://code.example.com/ref">LANG-186</a>  Request for MutableBoolean implementation
+<a href="https://code.example.com/ref">LANG-194</a>  add generic add method to DateUtils
+<a href="https://code.example.com/ref">LANG-198</a>  New method for EqualsBuilder
+<a href="https://code.example.com/ref">LANG-212</a>  New ExceptionUtils method setCause()
+<a href="https://code.example.com/ref">LANG-216</a>  Provides a Class.getPublicMethod which returns public invocable Method
+<a href="https://code.example.com/ref">LANG-217</a>  Add Mutable&lt;Type&gt; to&lt;Type&gt;() methods.
+<a href="https://code.example.com/ref">LANG-220</a>  Tokenizer Enhancements: reset input string, static CSV/TSV factories
+<a href="https://code.example.com/ref">LANG-226</a>  Using ReflectionToStringBuilder and excluding secure fields
+<a href="https://code.example.com/ref">LANG-242</a>  Trivial cleanup of javadoc in various files
+<a href="https://code.example.com/ref">LANG-246</a>  CompositeFormat
+<a href="https://code.example.com/ref">LANG-250</a>  Performance boost for RandomStringUtils
+<a href="https://code.example.com/ref">LANG-254</a>  Enhanced Class.forName version
+<a href="https://code.example.com/ref">LANG-260</a>  StringEscapeUtils should expose escape*() methods taking Writer argument
+<a href="https://code.example.com/ref">LANG-263</a>  Add StringUtils.containsIgnoreCase(...)
+<a href="https://code.example.com/ref">LANG-267</a>  Support char array converters on ArrayUtils
+<a href="https://code.example.com/ref">LANG-270</a>  minor javadoc improvements for StringUtils.stripXxx() methods
+          New ExceptionUtils methods getMessage/getRootCauseMessage
+
+</source>
+</p>
+</section>
+
+</body>
+</document>

@@ -1,0 +1,496 @@
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements.  See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+=============================================================================
+
+                           Apache Commons Lang
+                               Version 3.3.1
+                              Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 3.3.1 version of 
+Apache Commons Lang. Commons Lang is a set of utility functions and reusable 
+components that should be of use in any Java environment. Commons Lang 3.3.1
+at least requires Java 6.0.
+
+For the advice on upgrading from 2.x to 3.x, see the following page: 
+
+    https://commons.apache.org/lang/article3_0.html
+
+FIXED BUGS
+============
+
+o [ref]:  DateUtils.getFragmentInDays(Date, Calendar.MONTH) returns wrong
+             days
+o [ref]:  DurationFormatUtils does not describe format string fully
+o [ref]:  DurationFormatUtils#lexx does not detect unmatched quote char
+o [ref]:  DurationFormatUtils does not handle large durations correctly
+o [ref]:  DurationFormatUtils.formatDuration(61999, "s.SSSS") - ms field
+             size should be 4 digits
+o [ref]:  Failing tests with Java 8 b128
+
+                        Release Notes for version 3.3
+
+NEW FEATURES
+==============
+
+o [ref]:  Add methods for removing all invalid characters according to
+             XML 1.0 and XML 1.1 in an input string to StringEscapeUtils.
+             Thanks to Adam Hooper.
+o [ref]:  Add APIs MutableBoolean setTrue() and setFalse()
+o [ref]:  Add SerializationUtils.roundtrip(T extends Serializable) to
+             serialize then deserialize
+o [ref]:  There should be a DifferenceBuilder with a
+             ReflectionDifferenceBuilder implementation
+o [ref]:  Add the Jaro-Winkler string distance algorithm to StringUtils.
+             Thanks to Rekha Joshi.
+o [ref]:  New class ClassPathUtils with methods for turning FQN into
+             resource path
+o [ref]:  Validate: add inclusiveBetween and exclusiveBetween overloads
+             for primitive types
+o [ref]:  New RandomUtils class. Thanks to Duncan Jones.
+o [ref]:  Add IBM OS/400 detection
+
+FIXED BUGS
+============
+
+o [ref]:  ReflectionToStringBuilder.toString does not debug 3rd party object
+             fields within 3rd party object. Thanks to Philip Hodges,
+             Thomas Neidhart.
+o [ref]:  NumericEntityEscaper incorrectly encodes supplementary characters.
+             Thanks to Chris Karcher.
+o [ref]:  Make some private fields final
+o [ref]:  NumberUtils#isNumber(String) fails to reject invalid Octal numbers
+o [ref]:  NumberUtils#isNumber does not allow for hex 0XABCD
+o [ref]:  StringUtils.toEncodedString(byte[], Charset) needlessly throws
+             UnsupportedEncodingException. Thanks to Matt Bishop.
+o [ref]:  ConstantInitializerTest fails when building with IBM JDK 7
+o [ref]:  uncaught PatternSyntaxException in FastDateFormat on Android.
+             Thanks to Michael Keppler.
+o [ref]:  StringUtils.getLevenshteinDistance with too big of a threshold
+             returns wrong result. Thanks to Yaniv Kunda, Eli Lindsey.
+o [ref]:  Test DurationFormatUtilsTest.testEdgeDuration fails in
+             JDK 1.6, 1.7 and 1.8, BRST time zone
+o [ref]:  ConstructorUtils.getAccessibleConstructor() Does Not Check the
+             Accessibility of Enclosing Classes
+o [ref]:  Fragments are wrong by 1 day when using fragment YEAR or MONTH.
+             Thanks to Sebastian Götz.
+o [ref]:  FastDateParser does not handle two digit year parsing like
+             SimpleDateFormat
+o [ref]:  FastDateParserTest.testParses does not test FastDateParser
+o [ref]:  Wrong locale handling in LocaleUtils.toLocale().
+             Thanks to Sergio Fernández.
+
+CHANGES
+=========
+
+o [ref]:  org.apache.commons.lang3.reflect.FieldUtils.removeFinalModifier(Field)
+             does not clean up after itself
+o [ref]:  FastDateParser javadoc incorrectly states that SimpleDateFormat
+             is used internally
+o [ref]:  Improve Javadoc of WordUtils.wrap methods
+o [ref]:  Move Documentation from user guide to package-info files
+o [ref]:  Convert package.html files to package-info.java files
+o [ref]:  Fix deprecation warnings
+o [ref]:  EnumUtils.generateBitVector needs a "? extends"
+
+                        Release Notes for version 3.2.1
+
+BUG FIXES
+===========
+
+o [ref]:  Fix missing Hamcrest dependency in Ant Build
+o [ref]:  Test failure in LocaleUtilsTest when building with JDK 8
+o [ref]:  Test failure in FastDateParserTest and FastDateFormat_ParserTest
+             when building with JDK8. Thanks to Bruno P. Kinoshita,
+             Henri Yandell.
+o [ref]:  Build fails with test failures when building with JDK 8 
+
+                        Release Notes for version 3.2
+
+COMPATIBILITY WITH 3.1
+========================
+
+This release introduces backwards incompatible changes in 
+org.apache.commons.lang3.time.FastDateFormat:
+o Method 'protected java.util.List parsePattern()' has been removed
+o Method 'protected java.lang.String parseToken(java.lang.String, int[])' has
+  been removed
+o Method 'protected org.apache.commons.lang3.time.FastDateFormat$NumberRule
+  selectNumberRule(int, int)' has been removed
+
+These changes were the result of [[ref]]. It is assumed that this change 
+will not break clients as Charles Honton pointed out on 25/Jan/12:
+"
+ 1. Methods "FastDateFormat$NumberRule selectNumberRule(int, int)" and 
+    "List<Rule> parsePattern()" couldn't have been overridden because
+    NumberRule and Rule were private to FastDateFormat.
+ 2. Due to the factory pattern used, it's unlikely other two methods would have 
+    been overridden.
+ 3. The four methods are highly implementation specific. I consider it a 
+    mistake that the methods were exposed.
+"
+For more information see [ref]
+
+NEW FEATURES
+==============
+
+o [ref]:  Add removeFinalModifier to FieldUtils
+o [ref]:  Method returns number of inheritance hops between parent and
+             subclass. Thanks to Daneel S. Yaitskov.
+o [ref]:  Added isStarted, isSuspended and isStopped to StopWatch.
+             Thanks to Erhan Bagdemir.
+o [ref]:  Added StringUtils.isBlank/isEmpty CharSequence... methods.
+             Thanks to Alexander Muthmann.
+o [ref]:  Added ArrayUtils.reverse(array, from, to) methods.
+o [ref]:  StringUtils.toString(byte[], String) deprecated in favour of a new
+             StringUtils.toString(byte[], CharSet). Thanks to Aaron Digulla.
+o [ref]:  StrSubstitutor now supports default values for variables.
+             Thanks to Woonsan Ko.
+o [ref]:  Adding .gitignore to commons-lang. Thanks to Allon Mureinik.
+o [ref]:  Add ObjectUtils.toIdentityString methods that support
+             StringBuilder, StrBuilder, and Appendable.
+o [ref]:  Added CharSetUtils.containsAny(String, String).
+o [ref]:  Added escape/unescapeJson to StringEscapeUtils.
+o [ref]:  Added appendIfMissing and prependIfMissing methods to StringUtils.
+o [ref]:  Add StringUtils.LF and StringUtils.CR values.
+o [ref]:  Add FieldUtils getAllFields() to return all the fields defined in
+             the given class and super classes.
+o [ref]:  StrBuilder should support StringBuilder as an input parameter.
+o [ref]:  StringIndexOutOfBoundsException in CharSequenceTranslator.
+o [ref]:  Code refactoring in NumberUtils.
+o [ref]:  NumberUtils#createBigInteger does not allow for hex and octal
+             numbers.
+o [ref]:  NumberUtils#createNumber - does not allow for hex numbers to be
+             larger than Long. 
+o [ref]:  StringUtils join APIs for primitives. 
+o [ref]:  Add StringUtils API to call String.replaceAll in DOTALL a.k.a.
+             single-line mode. 
+o [ref]:  Create StrBuilder APIs similar to
+             String.format(String, Object...).
+o [ref]:  Add Triple class (ternary version of Pair).
+o [ref]:  FastDateFormat supports parse methods.
+
+BUG FIXES
+===========
+
+o [ref]:  Spelling fixes. Thanks to Ville Skyttä.
+o [ref]:  OctalUnescaper tried to parse all of \279.
+o [ref]:  OctalUnescaper had bugs when parsing octals starting with a zero.
+o [ref]:  EqualsBuilder returned true when comparing arrays, even when the
+             elements are different.
+o [ref]:  Fixed exception when combining custom and choice format in
+             ExtendedMessageFormat. Thanks to Arne Burmeister.
+o [ref]:  RandomStringUtils.random javadoc was incorrectly promising letters
+             and numbers would, as opposed to may, appear  Issue:. Thanks to
+             Andrzej Winnicki.
+o [ref]:  BooleanUtils.xor(boolean...) produces wrong results.
+o [ref]:  BooleanUtils.toBoolean(String str) javadoc is not updated. Thanks
+             to Mark Bryan Yu.
+o [ref]:  LocaleUtils test fails with new Locale "ja_JP_JP_#u-ca-japanese"
+             of JDK7.
+o [ref]:  StrSubstitutor does not support StringBuilder or CharSequence.
+             Thanks to Arnaud Brunet.
+o [ref]:  Method createNumber from NumberUtils doesn't work for floating
+             point numbers other than Float  Issue: [ref]. Thanks to
+             Calvin Echols.
+o [ref]:  FastDateFormat does not use the locale specific cache correctly.
+o [ref]:  ClassUtils.getShortName(String) will now only do a reverse lookup
+             for array types.
+o [ref]:  NumberUtils.createNumber() Javadoc says it does not work for octal
+             numbers.
+o [ref]:  LocaleUtils.toLocale does not parse strings starting with an
+             underscore.
+o [ref]:  StringEscapeUtils.escapeJava() and escapeEcmaScript() do not
+             output the escaped surrogate pairs that are Java parsable.
+o [ref]:  FastDateFormat and FastDatePrinter generates Date objects 
+             wastefully.
+o [ref]:  Spelling fixes.
+o [ref]:  Fix examples contained in javadoc of StringUtils.center methods.
+o [ref]:  FastDateParser does not handle unterminated quotes correctly.
+o [ref]:  FastDateParser does not handle white-space properly.
+o [ref]:  FastDateParser could use \Q \E to quote regexes.
+o [ref]:  FastDateParser does not handle non-Gregorian calendars properly.
+o [ref]:  FastDateParser does not handle non-ASCII digits correctly.
+o [ref]:  NumberUtils#createNumber - bad behavior for leading "--".
+o [ref]:  FastDateFormat's "z" pattern does not respect timezone of Calendar
+             instances passed to format().
+o [ref]:  Add org.apache.commons.lang3.SystemUtils.IS_OS_WINDOWS_8.
+o [ref]:  StringUtils.equalsIgnoreCase doesn't check string reference
+             equality.
+o [ref]:  StringUtils.join() endIndex, bugged for loop.
+o [ref]:  RandomStringUtils throws confusing IAE when end <= start.
+o [ref]:  RandomStringUtils.random(count, 0, 0, false, false, universe,
+             random) always throws java.lang.ArrayIndexOutOfBoundsException.
+o [ref]:  LocaleUtils - unnecessary recursive call in SyncAvoid class.
+o [ref]:  Javadoc bug in DateUtils#ceiling for Calendar and Object versions.
+o [ref]:  SerializationUtils throws ClassNotFoundException when cloning 
+             primitive classes.
+o [ref]:  StringUtils equals() relies on undefined behavior.
+o [ref]:  Documentation bug: StringUtils.split.
+o [ref]:  jar contains velocity template of release notes.
+o [ref]:  TypeUtilsTest contains incorrect type assignability assertion.
+o [ref]:  TypeUtils.getTypeArguments() misses type arguments for
+             partially-assigned classes.
+o [ref]:  ImmutablePair doc contains nonsense text.
+o [ref]:  ClassUtils.PACKAGE_SEPARATOR Javadoc contains garbage text.
+o [ref]:  EventListenerSupport.ProxyInvocationHandler no longer defines 
+             serialVersionUID.
+o [ref]:  StrBuilder is now serializable.
+o [ref]:  Fix Javadoc Ant warnings.
+o [ref]:  NumberUtils does not handle Long Hex numbers.
+o [ref]:  Javadoc bug in static inner class DateIterator.
+
+CHANGES
+=========
+
+o [ref]:  Misleading Javadoc comment in StrBuilderReader class. Thanks
+             to Christoph Schneegans.
+o [ref]:  StringUtils.normalizeSpace now handles non-breaking spaces
+             (Unicode 00A0). Thanks to Timur Yarosh.
+o [ref]:  Redundant check for zero in HashCodeBuilder ctor. Thanks to 
+             Allon Mureinik.
+o [ref]:  Simplify FastDateFormat; eliminate boxing.
+o [ref]:  LookupTranslator now works with implementations of CharSequence
+             other than String.
+o [ref]:  Provide CharSequenceUtils.regionMatches with a proper green
+             implementation instead of inefficiently converting to Strings.
+o [ref]:  ArrayUtils removeElements methods use unnecessary HashSet.
+o [ref]:  ArrayUtils removeElements methods clone temporary index arrays
+             unnecessarily.
+o [ref]:  DateUtils#parseDate uses default locale; add Locale support.
+o [ref]:  Use generics in SerializationUtils.
+
+CHANGES WITHOUT TICKET
+========================
+
+o Fixed URLs in javadoc to point to new oracle.com pages
+
+
+                        Release Notes for version 3.1
+
+NEW FEATURES
+==============
+
+o [ref]:  Add Conversion utility to convert between data types on byte level
+o [ref]:  Add API StringUtils.toString(byte[] input, String charsetName)
+o [ref]:  Add APIs ClassUtils.isPrimitiveWrapper(Class<?>) and 
+             isPrimitiveOrWrapper(Class<?>)
+o [ref]:  SystemUtils.IS_OS_UNIX doesn't recognize FreeBSD as a Unix system
+
+BUG FIXES
+===========
+
+o [ref]:  Incorrect Bundle-SymbolicName in Manifest
+o [ref]:  NumberUtils does not handle upper-case hex: 0X and -0X
+o [ref]:  StringUtils throws java.security.AccessControlException on Google
+             App Engine
+o [ref]:  Ant build has wrong component.name
+o [ref]:  Document that the Mutable numbers don't work as expected with
+             String.format
+
+CHANGES
+=========
+
+o [ref]:  Add an example with whitespace in StringUtils.defaultIfEmpty
+o [ref]:  Fix createLong() so it behaves like createInteger()
+o [ref]:  Include the actual type in the Validate.isInstance and
+             isAssignableFrom exception messages
+o [ref]:  Deprecating chomp(String, String)
+o [ref]:  CharUtils static final array CHAR_STRING is not needed to compute
+             CHAR_STRING_ARRAY
+
+
+                        Release Notes for version 3.0
+
+ADDITIONS
+===========
+
+o [ref]:  MutableBigDecimal and MutableBigInteger.
+o [ref]:  Wish : method unaccent.
+o [ref]:  ObjectUtils.coalesce.
+o [ref]:  LeftOf/RightOfNumber in Range convenience methods necessary.
+o [ref]:  Add ClassUtils.isAssignable() variants with autoboxing.
+o [ref]:  StringUtils.emptyToNull.
+o [ref]:  Enhance StrSubstitutor to support nested ${var-${subvr}} expansion
+o [ref]:  StrSubstitutor now supports substitution in variable names.
+o [ref]:  A generic implementation of the Lazy initialization pattern.
+o [ref]:  Addition of ContextedException and ContextedRuntimeException.
+o [ref]:  Add StringEscapeUtils.escapeText() methods.
+o [ref]:  Add support for the handling of ExecutionExceptions.
+o [ref]:  Add support for background initialization.
+o [ref]:  Add a concurrent package.
+o [ref]:  Validate: support for validating blank strings.
+o [ref]:  Add ArrayUtils.toArray to create generic arrays.
+o [ref]:  Add ability to create a Future for a constant.
+o [ref]:  Add methods to Validate to check whether the index is valid for
+             the array/list/string.
+o [ref]:  Add TypeUtils class to provide utility code for working with generic
+             types.
+o [ref]:  Added isAssignableFrom and isInstanceOf validation methods.
+o [ref]:  Added validState validation method.
+o [ref]:  New TimedSemaphore class.
+o [ref]:  Provide an implementation of the ThreadFactory interface.
+o [ref]:  Create a basic Pair<L, R> class.
+o [ref]:  DateUtils equal & compare functions up to most significant field.
+o [ref]:  Add Builder Interface / Update Builders to Implement It.
+o [ref]:  Support lazy initialization using atomic variables
+o [ref]:  Extend exception handling in ConcurrentUtils to runtime exceptions.
+o [ref]:  StringUtils.endsWithAny method
+o [ref]:  Add normalizeSpace to StringUtils
+o [ref]:  Provide documentation about the new concurrent package
+o [ref]:  BooleanUtils.toBooleanObject to support single character input
+o [ref]:  Add AnnotationUtils
+o [ref]:  Provide a very basic ConcurrentInitializer implementation
+o [ref]:  Add StringUtils.defaultIfBlank()
+o [ref]:  Add a Null-safe compare() method to ObjectUtils
+o [ref]:  Documented potential NPE if auto-boxing occurs for some BooleanUtils
+             methods
+o [ref]:  Add support for ConcurrentMap.putIfAbsent()
+o [ref]:  Add hashCodeMulti varargs method
+o [ref]:  Add FormattableUtils class
+o [ref]:  Levenshtein Distance Within a Given Threshold
+
+REMOVALS
+==========
+
+o [ref]:  Remove a contributor.
+o [ref]:  Remove code handled now by the JDK.
+o [ref]:  Remove code that does not hold enough value to remain.
+o [ref]:  Remove JDK 1.2/1.3 bug handling in 
+             StringUtils.indexOf(String, String, int).
+o [ref]:  WordUtils.abbreviate() removed
+o [ref]:  Removed DateUtils.UTC_TIME_ZONE
+
+IMPROVEMENTS
+==============
+
+o [ref]:  EnumUtils for JDK 5.0.
+o [ref]:  Finally start using generics.
+o [ref]:  StrBuilder should implement CharSequence and Appendable.
+o [ref]:  Investigate for vararg usages.
+o [ref]:  Improve Javadoc for StringUtils class.
+o [ref]:  Refactor Validate.java to eliminate code redundancy.
+o [ref]:  Document where in SVN trunk is.
+o [ref]:  bring ArrayUtils.isEmpty to the generics world.
+o [ref]:  Rewrite StringEscapeUtils.
+o [ref]:  StringEscapeUtils.unescapeJava should support \u+ notation.
+o [ref]:  Convert StringUtils API to take CharSequence.
+o [ref]:  Better EnumUtils.
+o [ref]:  Mutable classes should implement an appropriately typed Mutable
+             interface.
+o [ref]:  Compile commons.lang for CDC 1.1/Foundation 1.1.
+o [ref]:  Make NumericEntityEscaper immutable.
+o [ref]:  Replace StringBuffer with StringBuilder.
+o [ref]:  Use Iterable on API instead of Collection.
+o [ref]:  Replace Range classes with generic version.
+o [ref]:  Change Maven groupId.
+o [ref]:  Change Java package name.
+o [ref]:  Do the test cases really still require main() and suite() methods?
+o [ref]:  Add new Validate methods.
+o [ref]:  ClassUtils.getClass(): Allow Dots as Inner Class Separators.
+o [ref]:  DefaultExceptionContext overwrites values in recursive situations.
+o [ref]:  Change ObjectUtils min() & max() functions to use varargs rather
+             than just two parameters
+o [ref]:  Push down WordUtils to "text" sub-package.
+o [ref]:  Add includeantruntime=false to javac targets to quell warnings in
+             ant 1.8.1 and better (and modest performance gain).
+o [ref]:  Increase test coverage of FieldUtils read methods and tweak
+             javadoc.
+o [ref]:  build.xml Java 1.5+ updates.
+
+BUG FIXES
+===========
+
+o [ref]:   Depend on JDK 1.5+.
+o [ref]:  StrBuilder does not implement clone().
+o [ref]:  StringEscapeUtils.escapeHtml() escapes multibyte characters like
+             Chinese, Japanese, etc.
+o [ref]:  ExceptionUtils not thread-safe.
+o [ref]:  Javadoc incorrect for StringUtils.endsWithIgnoreCase.
+o [ref]:  StringUtils.isAlpha, isAlphanumeric and isNumeric now return false
+             for ""
+o [ref]:  StringEscapeUtils.escapeHTML() does not escape chars (0x00-0x20).
+o [ref]:  Lower Ascii Characters don't get encoded by Entities.java.
+o [ref]:  JDK 1.5 build/runtime failure on [ref] (EqualsBuilder).
+o [ref]:  Fixes for thread safety.
+o [ref]:  StopWatch does not resist to system time changes.
+o [ref]:  StringEscapeUtils.escapeHtml incorrectly converts unicode
+             characters above U+00FFFF into 2 characters.
+o [ref]:  Possible race-conditions in hashCode of the range classes.
+o [ref]:  Improve StrLookup API documentation.
+o [ref]:  @SuppressWarnings("unchecked") is used too generally.
+o [ref]:  ArrayUtils.add(T[:  array, T element) can create unexpected
+             ClassCastException.
+o [ref]:  exception.DefaultExceptionContext.getFormattedExceptionMessage
+             catches Throwable.
+o [ref]:  StrSubstitutor should also handle the default properties of a
+             java.util.Properties class
+o [ref]:  Javadoc is incorrect for public static int 
+             lastIndexOf(String str, String searchStr).
+o [ref]:  ContextedRuntimeException no longer an 'unchecked' exception.
+o [ref]:  EqualsBuilder causes StackOverflowException.
+o [ref]:  Some StringUtils methods should take an int character instead of
+             char to use String API features.
+o [ref]:  StringEscapeUtils.escapeXML() can't process UTF-16 supplementary
+             characters
+o [ref]:  SystemUtils.getJavaVersionAsFloat throws 
+             StringIndexOutOfBoundsException on Android runtime/Dalvik VM
+o [ref]:  Charset may not be threadsafe, because the HashSet is not synch.
+o [ref]:  NumberUtils createNumber throws a StringIndexOutOfBoundsException
+             when argument containing "e" and "E" is passed in
+o [ref]:  Javadoc StringUtils.left() claims to throw on negative len, but
+             doesn't
+o [ref]:  FastDateFormat.format() outputs incorrect week of year because
+             locale isn't respected
+o [ref]:  StringEscapeUtils.unescapeJava doesn't handle octal escapes and
+             Unicode with extra u
+o [ref]:  Example StringUtils.indexOfAnyBut("zzabyycdxx", '') = 0 incorrect
+o [ref]:  Some entities like &Ouml; are not matched properly against its
+             ISO8859-1 representation
+o [ref]:  EntityArrays typo: {"\u2122", "&minus;"}, // minus sign, U+2212
+             ISOtech
+o [ref]:   StringEscaper.escapeXml() escapes characters > 0x7f.
+o [ref]:  org.apache.commons.lang3.math.Fraction does not reduce
+             (Integer.MIN_VALUE, 2^k)
+o [ref]:  org.apache.commons.lang3.math.Fraction does not always succeed in
+             multiplyBy and divideBy
+o [ref]:  NumberUtils.isNumber(String) is not right when the String is
+             "1.1L"
+o [ref]:  Doc bug in DateUtils#ceiling
+o [ref]:  DateUtils.isSameLocalTime compares using 12-hour clock and not
+             24-hour
+o [ref]:  EqualsBuilder synchronizes on HashCodeBuilder.
+o [ref]:  StringUtils.join throws NPE when toString returns null for one of
+             objects in collection
+o [ref]:  StringIndexOutOfBoundsException when calling unescapeHtml4("&#03")
+o [ref]:  StringUtils doc/comment spelling fixes.
+o [ref]:  CharSetUtils.squeeze() speedup.
+o [ref]:  swapCase and *capitalize speedups.
+
+
+Historical list of changes: https://commons.apache.org/lang/changes-report.html
+
+For complete information on Commons Lang, including instructions on how to
+submit bug reports, patches, or suggestions for improvement, see the 
+Apache Commons Lang website:
+
+https://commons.apache.org/lang/
+
+Have fun!
+-Apache Commons Lang team
+

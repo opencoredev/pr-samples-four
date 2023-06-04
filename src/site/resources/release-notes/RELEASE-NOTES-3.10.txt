@@ -1,0 +1,121 @@
+
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements.  See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+                        Apache Commons Lang
+                        Version 3.10
+                        Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 3.10 version of Apache Commons Lang.
+Commons Lang is a set of utility functions and reusable components that should be of use in any 
+Java environment.
+
+Lang 3.9 and onwards now targets Java 8, making use of features that arrived with Java 8.
+
+For the advice on upgrading from 2.x to 3.x, see the following page: 
+
+    https://commons.apache.org/lang/article3_0.html
+
+Apache Commons Lang, a package of Java utility classes for the
+classes that are in java.lang's hierarchy, or are considered to be so
+standard as to justify existence in java.lang.
+
+New features and bug fixes. Requires Java 8, supports Java 9, 10, 11.
+
+Changes in this version include:
+
+New features:
+o [ref]: Add ExceptionUtils.throwableOfType(Throwable, Class) and friends.
+o [ref]: Add EMPTY_ARRAY constants to classes in org.apache.commons.lang3.tuple.
+o [ref]: Add null-safe StringUtils APIs to wrap String#getBytes([Charset|String]).
+o [ref]: Add zero arg constructor for org.apache.commons.lang3.NotImplementedException.
+o [ref]: Add ArrayUtils.addFirst() methods.
+o [ref]: Add Range.fit(T) to fit a value into a range.
+o [ref]: Added Functions.as*, and tests thereof, as suggested by Peter Verhas
+o [ref]: Add getters for lhs and rhs objects in DiffResult [ref]. Thanks to nicolasbd.
+o [ref]: Generify builder classes Diffable, DiffBuilder, and DiffResult [ref]. Thanks to Gary Gregory.
+o [ref]: Add ClassLoaderUtils with toString() implementations [ref]. Thanks to Gary Gregory.
+o [ref]: Add null-safe APIs as StringUtils.toRootLowerCase(String) and StringUtils.toRootUpperCase(String) [ref]. Thanks to Gary Gregory.
+o [ref]: Add org.apache.commons.lang3.time.Calendars. Thanks to Gary Gregory.
+o [ref]: Add EnumUtils getEnum() methods with default values [ref]. Thanks to Cheong Voon Leong.
+o [ref]: Added indexesOf methods and simplified removeAllOccurences [ref]. Thanks to Liel Fridman.
+o [ref]: Add support of lambda value evaluation for defaulting methods [ref]. Thanks to Lysergid, Gary Gregory.
+o [ref]: Add factory methods to Pair classes with Map.Entry input. [ref]. Thanks to XenoAmess, Gary Gregory.
+o [ref]: Add StopWatch convenience APIs to format times and create a simple instance. Thanks to Gary Gregory.
+o [ref]: Allow a StopWatch to carry an optional message. Thanks to Gary Gregory.
+o [ref]: Add ComparableUtils [ref]. Thanks to Sam Kruglov, Mark Dacek, Marc Magon, Pascal Schumacher, Rob Tompkins, Bruno P. Kinoshita, Amey Jadiye, Gary Gregory.
+o [ref]: Add org.apache.commons.lang3.SystemUtils.getUserName(). Thanks to Gary Gregory.
+o [ref]: Add ObjectToStringComparator. [ref]. Thanks to Gary Gregory.
+o [ref]: Add org.apache.commons.lang3.arch.Processor.Arch.getLabel(). Thanks to Gary Gregory.
+o [ref]: Add IS_JAVA_14 and IS_JAVA_15 to org.apache.commons.lang3.SystemUtils. Thanks to Gary Gregory.
+o [ref]: ObjectUtils: Get first non-null supplier value. Thanks to Bernhard Bonigl, Gary Gregory.
+o            Added the Streams class, and Functions.stream() as an accessor thereof.
+
+Fixed Bugs:
+o [ref]: Make test more stable by wrapping assertions in hashset. Thanks to contextshuffling.
+o [ref]: Generate Javadoc jar on build.
+o [ref]: Trivial: year of release for 3.9 says 2018, should be 2019 Thanks to Larry West.
+o [ref]: Use synchronize on a set created with Collections.synchronizedSet before iterating Thanks to emopers.
+o [ref]: StringUtils.unwrap incorrect throw StringIndexOutOfBoundsException. Thanks to stzx.
+o [ref]: StringIndexOutOfBoundsException in StringUtils.replaceIgnoreCase [ref]. Thanks to geratorres.
+o [ref]: StringUtils.removeIgnoreCase("?a", "a") throws IndexOutOfBoundsException [ref]. Thanks to geratorres.
+o [ref]: Corrected usage examples in Javadocs [ref]. Thanks to Brower, Mikko Maunu, Suraj Gautam.
+o [ref]: StringUtils abbreviate returns String of length greater than maxWidth [ref]. Thanks to bbeckercscc, Gary Gregory.
+o [ref]: Test may fail due to a different order of fields returned by reflection api [ref]. Thanks to contextshuffling.
+o [ref]: Sort fields in ReflectionToStringBuilder for deterministic order [ref]. Thanks to contextshuffling.
+o [ref]: MethodUtils will throw a NPE if invokeMethod() is called for a var-args method [ref]. Thanks to Christian Franzen.
+o [ref]: MethodUtils.getAnnotation() with searchSupers = true does not work if super is generic [ref]. Thanks to Michele Preti, Bruno P. Kinoshita, Gary Gregory.
+
+Changes:
+o [ref]: Remove redundant if statements in join methods [ref]. Thanks to Andrei Troie.
+o            commons.japicmp.version 0.13.1 -> 0.14.1.
+o            junit-jupiter 5.5.0 -> 5.5.1.
+o            junit-jupiter 5.5.1 -> 5.5.2.
+o            Improve Javadoc based on the discussion of the GitHub PR [ref]. Thanks to Jonathan Leitschuh, Bruno P. Kinoshita, Rob Tompkins, Gary Gregory.
+o            maven-checkstyle-plugin 3.0.0 -> 3.1.0.
+o [ref]:  Update documentation related to the issue [ref] [ref]. Thanks to Peter Verhas.
+o            AnnotationUtils little cleanup [ref]. Thanks to Peter Verhas.
+o            Update test dependency: org.easymock:easymock 4.0.2 -> 4.1. Thanks to Gary Gregory.
+o            Update test dependency: org.hamcrest:hamcrest 2.1 -> 2.2. Thanks to Gary Gregory.
+o            Update test dependency: org.junit-pioneer:junit-pioneer 0.3.0 -> 0.4.2. Thanks to Gary Gregory.
+o            Update build dependency: com.puppycrawl.tools:checkstyle 8.18 -> 8.27. Thanks to Gary Gregory.
+o            Update POM parent: org.apache.commons:commons-parent 48 -> 50. Thanks to Gary Gregory.
+o            BooleanUtils Javadoc [ref]. Thanks to Peter Verhas.
+o            Functions Javadoc [ref]. Thanks to Peter Verhas.
+o            org.easymock:easymock 4.1 -> 4.2. Thanks to Gary Gregory.
+o            org.junit-pioneer:junit-pioneer 0.4.2 -> 0.5.4. Thanks to Gary Gregory.
+o            org.junit.jupiter:junit-jupiter 5.5.2 -> 5.6.0. Thanks to Gary Gregory.
+o            Use Javadoc {@code} instead of pre tags. [ref]. Thanks to Peter Verhas.
+o            ExceptionUtilsTest to 100% [ref]. Thanks to Peter Verhas.
+o            Reuse own code in Functions.java [ref]. Thanks to Peter Verhas.
+o [ref]: Avoid unnecessary allocation in StringUtils.wrapIfMissing. [ref]. Thanks to Edgar Asatryan, Bruno P. Kinoshita, Gary Gregory.
+o [ref]: Internally use Validate.notNull(foo, ...) instead of Validate.isTrue(foo != null, ...). Thanks to Edgar Asatryan, Bruno P. Kinoshita, Gary Gregory.
+o [ref]: Add 1 and 0 in toBooleanObject(final String str) [ref]. Thanks to Dominik Schramm.
+o [ref]: Remove a redundant argument check in NumberUtils [ref]. Thanks to Pengyu Nie.
+o [ref]: Deprecate org.apache.commons.lang3.ArrayUtils.removeAllOccurences(*) for org.apache.commons.lang3.ArrayUtils.removeAllOccurrences(*). Thanks to Gary Gregory, BillCindy, Bruno P. Kinoshita.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-lang/changes-report.html
+
+For complete information on Apache Commons Lang, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Lang website:
+
+https://commons.apache.org/proper/commons-lang/
+
+Download page: https://commons.apache.org/proper/commons-lang/download_lang.cgi

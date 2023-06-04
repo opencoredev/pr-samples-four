@@ -1,0 +1,170 @@
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements.  See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+=============================================================================
+
+                        Commons Lang Package
+                            Version 3.0
+                           Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 3.0 version of Apache Commons Lang.
+Commons Lang is a set of utility functions and reusable components that should be of use in any 
+Java environment.
+
+Lang 3.0 now targets Java 5.0, making use of features that arrived with Java 5.0 such as generics, 
+variable arguments, autoboxing, concurrency and formatted output.
+
+For the latest advice on upgrading, see the following page: 
+
+    https://commons.apache.org/lang/article3_0.html
+
+ADDITIONS IN 3.0
+================
+
+    [[ref]] MutableBigDecimal and MutableBigInteger.
+    [[ref]] Wish : method unaccent.
+    [[ref]] ObjectUtils.coalesce.
+    [[ref]] LeftOf/RightOfNumber in Range convenience methods necessary.
+    [[ref]] Add ClassUtils.isAssignable() variants with autoboxing.
+    [[ref]] StringUtils.emptyToNull.
+    [[ref]] Enhance StrSubstitutor to support nested ${var-${subvr}} expansion
+    [[ref]] StrSubstitutor now supports substitution in variable names.
+    [[ref]] A generic implementation of the Lazy initialization pattern.
+    [[ref]] Addition of ContextedException and ContextedRuntimeException.
+    [[ref]] Add StringEscapeUtils.escapeText() methods.
+    [[ref]] Add support for the handling of ExecutionExceptions.
+    [[ref]] Add support for background initialization.
+    [[ref]] Add a concurrent package.
+    [[ref]] Validate: support for validating blank strings.
+    [[ref]] Add ArrayUtils.toArray to create generic arrays.
+    [[ref]] Add ability to create a Future for a constant.
+    [[ref]] Add methods to Validate to check whether the index is valid for the array/list/string.
+    [[ref]] Add TypeUtils class to provide utility code for working with generic types.
+    [[ref]] Added isAssignableFrom and isInstanceOf validation methods.
+    [[ref]] Added validState validation method.
+    [[ref]] New TimedSemaphore class.
+    [[ref]] Provide an implementation of the ThreadFactory interface.
+    [[ref]] Create a basic Pair<L, R> class.
+    [[ref]] DateUtils equal & compare functions up to most significant field.
+    [[ref]] Add Builder Interface / Update Builders to Implement It.
+    [[ref]] Support lazy initialization using atomic variables
+    [[ref]] Extend exception handling in ConcurrentUtils to runtime exceptions.
+    [[ref]] StringUtils.endsWithAny method
+    [[ref]] Add normalizeSpace to StringUtils
+    [[ref]] Provide documentation about the new concurrent package
+    [[ref]] BooleanUtils.toBooleanObject to support single character input
+    [[ref]] Add AnnotationUtils
+    [[ref]] Provide a very basic ConcurrentInitializer implementation
+    [[ref]] Add StringUtils.defaultIfBlank()
+    [[ref]] Add a Null-safe compare() method to ObjectUtils
+    [[ref]] Documented potential NPE if auto-boxing occurs for some BooleanUtils methods
+    [[ref]] Add support for ConcurrentMap.putIfAbsent()
+    [[ref]] Add hashCodeMulti varargs method
+    [[ref]] Add FormattableUtils class
+    [[ref]] Levenshtein Distance Within a Given Threshold
+
+REMOVALS IN 3.0
+===============
+
+    [[ref]] Remove a contributor.
+    [[ref]] Remove code handled now by the JDK.
+    [[ref]] Remove code that does not hold enough value to remain.
+    [[ref]] Remove JDK 1.2/1.3 bug handling in StringUtils.indexOf(String, String, int).
+    [[ref]] WordUtils.abbreviate() removed
+    [[ref]] Removed DateUtils.UTC_TIME_ZONE
+
+IMPROVEMENTS IN 3.0
+===================
+
+    [[ref]] EnumUtils for JDK 5.0.
+    [[ref]] Finally start using generics.
+    [[ref]] StrBuilder should implement CharSequence and Appendable.
+    [[ref]] Investigate for vararg usages.
+    [[ref]] Improve Javadoc for StringUtils class.
+    [[ref]] Refactor Validate.java to eliminate code redundancy.
+    [[ref]] Document where in SVN trunk is.
+    [[ref]] bring ArrayUtils.isEmpty to the generics world.
+    [[ref]] Rewrite StringEscapeUtils.
+    [[ref]] StringEscapeUtils.unescapeJava should support \u+ notation.
+    [[ref]] Convert StringUtils API to take CharSequence.
+    [[ref]] Better EnumUtils.
+    [[ref]] Mutable classes should implement an appropriately typed Mutable interface.
+    [[ref]] Compile commons.lang for CDC 1.1/Foundation 1.1.
+    [[ref]] Make NumericEntityEscaper immutable.
+    [[ref]] Replace StringBuffer with StringBuilder.
+    [[ref]] Use Iterable on API instead of Collection.
+    [[ref]] Replace Range classes with generic version.
+    [[ref]] Change Maven groupId.
+    [[ref]] Change Java package name.
+    [[ref]] Do the test cases really still require main() and suite() methods?.
+    [[ref]] Add new Validate methods.
+    [[ref]] ClassUtils.getClass(): Allow Dots as Inner Class Separators.
+    [[ref]] DefaultExceptionContext overwrites values in recursive situations.
+    [[ref]] Change ObjectUtils min() & max() functions to use varargs rather than just two parameters
+    [[ref]] Push down WordUtils to "text" sub-package.
+    [[ref]] Add includeantruntime=false to javac targets to quell warnings in ant 1.8.1 and better (and modest performance gain).
+    [[ref]] Increase test coverage of FieldUtils read methods and tweak javadoc.
+    [[ref]] build.xml Java 1.5+ updates.
+
+BUG FIXES IN 3.0
+================
+
+    [[ref]]  Depend on JDK 1.5+.
+    [[ref]] StrBuilder does not implement clone().
+    [[ref]] StringEscapeUtils.escapeHtml() escapes multibyte characters like Chinese, Japanese, etc.
+    [[ref]] ExceptionUtils not thread-safe.
+    [[ref]] Javadoc incorrect for StringUtils.endsWithIgnoreCase.
+    [[ref]] StringUtils.isAlpha, isAlphanumeric and isNumeric now return false for ""
+    [[ref]] StringEscapeUtils.escapeHTML() does not escape chars (0x00-0x20).
+    [[ref]] Lower Ascii Characters don't get encoded by Entities.java.
+    [[ref]] JDK 1.5 build/runtime failure on [ref] (EqualsBuilder).
+    [[ref]] Fixes for thread safety.
+    [[ref]] StopWatch does not resist to system time changes.
+    [[ref]] StringEscapeUtils.escapeHtml incorrectly converts unicode characters above U+00FFFF into 2 characters.
+    [[ref]] Possible race-conditions in hashCode of the range classes.
+    [[ref]] Improve StrLookup API documentation.
+    [[ref]] @SuppressWarnings("unchecked") is used too generally.
+    [[ref]] ArrayUtils.add(T[] array, T element) can create unexpected ClassCastException.
+    [[ref]] exception.DefaultExceptionContext.getFormattedExceptionMessage catches Throwable.
+    [[ref]] StrSubstitutor should also handle the default properties of a java.util.Properties class
+    [[ref]] Javadoc is incorrect for public static int lastIndexOf(String str, String searchStr).
+    [[ref]] ContextedRuntimeException no longer an 'unchecked' exception.
+    [[ref]] EqualsBuilder causes StackOverflowException.
+    [[ref]] Some StringUtils methods should take an int character instead of char to use String API features.
+    [[ref]] StringEscapeUtils.escapeXML() can't process UTF-16 supplementary characters
+    [[ref]] SystemUtils.getJavaVersionAsFloat throws StringIndexOutOfBoundsException on Android runtime/Dalvik VM
+    [[ref]] Charset may not be threadsafe, because the HashSet is not synch.
+    [[ref]] NumberUtils createNumber throws a StringIndexOutOfBoundsException when argument containing "e" and "E" is passed in
+    [[ref]] Javadoc StringUtils.left() claims to throw on negative len, but doesn't
+    [[ref]] FastDateFormat.format() outputs incorrect week of year because locale isn't respected
+    [[ref]] StringEscapeUtils.unescapeJava doesn't handle octal escapes and Unicode with extra u
+    [[ref]] Example StringUtils.indexOfAnyBut("zzabyycdxx", '') = 0 incorrect
+    [[ref]] Some entities like &Ouml; are not matched properly against its ISO8859-1 representation
+    [[ref]] EntityArrays typo: {"\u2122", "&minus;"}, // minus sign, U+2212 ISOtech
+    [[ref]]  StringEscaper.escapeXml() escapes characters > 0x7f.
+    [[ref]] org.apache.commons.lang3.math.Fraction does not reduce (Integer.MIN_VALUE, 2^k)
+    [[ref]] org.apache.commons.lang3.math.Fraction does not always succeed in multiplyBy and divideBy
+    [[ref]] NumberUtils.isNumber(String) is not right when the String is "1.1L"
+    [[ref]] Doc bug in DateUtils#ceiling
+    [[ref]] DateUtils.isSameLocalTime compares using 12-hour clock and not 24-hour
+    [[ref]] EqualsBuilder synchronizes on HashCodeBuilder.
+    [[ref]] StringUtils.join throws NPE when toString returns null for one of objects in collection
+    [[ref]] StringIndexOutOfBoundsException when calling unescapeHtml4("&#03")
+    [[ref]] StringUtils doc/comment spelling fixes.
+	[[ref]] CharSetUtils.squeeze() speedup.
+    [[ref]] swapCase and *capitalize speedups.

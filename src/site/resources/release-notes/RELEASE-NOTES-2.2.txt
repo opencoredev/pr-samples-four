@@ -1,0 +1,127 @@
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements.  See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License.  You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+=============================================================================
+
+                        Commons Lang Package
+                            Version 2.2
+                           Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 2.2 version of Apache Jakarta Commons Lang.
+Commons Lang is a set of utility functions and reusable components that
+should be of use in any Java environment.
+
+INCOMPATIBLE CHANGES WITH VERSION 2.1:
+
+- None
+
+ADDITIONAL INCOMPATIBLE CHANGES WITH VERSION 2.0:
+
+- The Nestable interface defines the method indexOfThrowable(Class).
+Previously the implementations checked only for a specific Class.
+Now they check for subclasses of that Class as well.
+For most situations this will be the expected behavior (i.e. it's a bug fix).
+If it causes problems, please use the ExceptionUtils.indexOfThrowable(Class) method instead.
+Note that the ExceptionUtils method is available in v1.0 and v2.0 of commons-lang and has not been changed.
+(An alternative to this is to change the public static matchSubclasses flag on NestableDelegate.
+However, we don't recommend that as a long-term solution.)
+
+- The StopWatch class has had much extra validation added.
+If your code previously relied on unusual aspects, it may no longer work.
+
+- Starting with version 2.1, Ant version 1.6.x is required to build. Copy 
+junit.jar to ANT_HOME/lib. You can get JUnit from https://www.junit.org. See the developer's guide
+for more details.
+
+DEPRECATIONS FROM 2.1 to 2.2:
+
+- None
+
+DEPRECATIONS FROM 2.0 to 2.1:
+
+- The enum package has been renamed to enums for JDK 1.5 compliance.
+All functionality is identical, just the package has changed.
+This package will be removed in v3.0.
+
+- NumberUtils.stringToInt - renamed to toInt
+
+- DateUtils - four constants, MILLIS_IN_* have been deprecated as they were defined
+as int not long. The replacements are MILLIS_PER_*. 
+
+
+BUG FIXES IN 2.2:
+
+LANG-2    javadoc example for StringUtils.splitByWholeSeparator incorrect
+LANG-3    PADDING array in StringUtils overflows on '\uffff'
+[ref]   [patch] ClassUtils.primitiveToWrapper and Void
+[ref]   escapeXML() -> Not escaping low characters
+[ref]   DurationFormatUtils.formatDurationISO() javadoc is missing T in duration string between date and time part
+[ref]   unit test for org.apache.commons.lang.text.StrBuilder
+[ref]   EqualsBuilder.append(Object[], Object[]) crashes with a NullPointerException if an element of the first array is null
+[ref]   StrBuilderTest#testReplaceStringString fails.
+[ref]   Replace Clover with Cobertura
+[ref]   DateUtils.truncate method is buggy when dealing with DST switching hours
+[ref]  RandomStringUtils.random() family of methods create invalid unicode sequences
+[ref]  ExceptionUtils goes into infinite loop in getThrowables is throwable.getCause() == throwable
+[ref]  StringUtils#getLevenshteinDistance() performance is suboptimal
+[ref]  Wrong length check in StrTokenizer.StringMatcher
+[ref]  FastDateFormat: wrong format for date "01.01.1000"
+[ref]  EscapeUtil.escapeHtml() should clarify that it does not escape ' chars to &apos;
+[ref]  Unclear javadoc for DateUtils.iterator()
+[ref]  Minor tweak to fix of bug # 26616
+[ref]  Memory "leak" in StringUtils
+[ref]  DurationFormatUtils.formatPeriod() returns the wrong result
+[ref]  Fraction.toProperString() returns -1/1 for -1
+[ref]  Performance modifications on StringUtils.replace
+[ref]  StringEscapeUtils.unescapeHtml skips first entity after standalone ampersand
+[ref]  DurationFormatUtils.formatDurationWords "11 <unit>s" gets converted to "11 <unit>"
+[ref]  ValuedEnum.compareTo(Object other) not typesafe - it easily could be...
+[ref]  Error in an example in the javadoc of the StringUtils.splitPreserveAllTokens() method
+[ref]  ToStringBuilder/HashCodeBuilder javadoc code examples
+[ref]  LocaleUtils test fails under Mustang
+[ref]  Minor build and checkstyle changes
+[ref]  Javadoc errors on StringUtils.splitPreserveAllTokens(String, char)
+[ref]  javadoc for StringUtils.removeEnd is incorrect
+
+IMPROVEMENTS IN 2.2:
+
+[ref]  Add WordUtils.getInitials(String)
+[ref]  Add methods and tests to StrBuilder
+[ref]  replace() length calculation improvement
+[ref]  parseDate with TimeZone
+[ref]  New interpolation features
+[ref]  Implementation of escape/unescapeHtml methods with Writer
+[ref]  CompareToBuilder excludeFields for reflection method
+[ref]  Request for MutableBoolean implementation
+[ref]  add generic add method to DateUtils
+[ref]  New method for EqualsBuilder
+[ref]  New ExceptionUtils method setCause()
+[ref]  Provides a Class.getPublicMethod which returns public invocable Method
+[ref]  Add Mutable<Type> to<Type>() methods.
+[ref]  Tokenizer Enhancements: reset input string, static CSV/TSV factories
+[ref]  Using ReflectionToStringBuilder and excluding secure fields
+[ref]  Trivial cleanup of javadoc in various files
+[ref]  CompositeFormat
+[ref]  Performance boost for RandomStringUtils
+[ref]  Enhanced Class.forName version
+[ref]  StringEscapeUtils should expose escape*() methods taking Writer argument
+[ref]  Add StringUtils.containsIgnoreCase(...)
+[ref]  Support char array converters on ArrayUtils
+[ref]  minor javadoc improvements for StringUtils.stripXxx() methods
+          New ExceptionUtils methods getMessage/getRootCauseMessage
+
