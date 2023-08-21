@@ -1,0 +1,618 @@
+Apache Commons Text
+Version 1.10.0
+Release Notes
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.10.0 version of Apache Commons Text.
+Commons Text is a set of utility functions and reusable components for the purpose of processing
+and manipulating text that should be of use in a Java environment.
+
+Apache Commons Text is a library focused on algorithms working on strings.
+
+Release 1.10.0. Requires Java 8.
+
+Changes in this version include:
+
+New features:
+o [ref]:  Add DoubleFormat utility.
+o [ref]:  Document negative limit for WordUtils abbreviate method Thanks to Benjamin Bing.
+o [ref]:  Speed up LevenshteinDistance with threshold by exiting early Thanks to Jakob Vesterstrøm.
+o [ref]:  Release Notes page hasn't been updated for 1.9 release yet. Thanks to Larry West, Gary Gregory.
+o            Add StrBuilder.isNotEmpty(). Thanks to Gary Gregory.
+
+Fixed Bugs:
+o [ref]:  Fix CaseUtils when the input string contains only delimiters Thanks to Gongpu Zhu.
+o [ref]:  Add GraalVM test dependencies to fix test failures with Java 15.
+o [ref]:  Incorrect values for Jaccard similarity with empty strings.
+o [ref]:  StringSubstitutor map constructor throws NPE on 1.9 with null map. Thanks to Gautam Korlam, Gary Gregory.
+o [ref]:  JaroWinklerDistance returns the same values as JaroWinklerSimilarity. Thanks to Bradley David Rumball.
+o            Correct Javadoc in FileStringLookup. Thanks to Gary Gregory.
+o            Minor Improvements [ref], [ref]. Thanks to Arturo Bernal.
+o [ref]:  Use StringUtils.INDEX_NOT_FOUND constant. Thanks to Arturo Bernal.
+o [ref]:  Remove redundant local variable. Thanks to Arturo Bernal.
+o [ref]:  Replace lambda with method reference. Thanks to Arturo Bernal.
+o [ref]:  Simplify statements. Thanks to Arturo Bernal.
+o [ref]:  Replace statement lambda with expression lambda. Thanks to Arturo Bernal.
+o [ref]:  Use static class inner class in tests. Thanks to Arturo Bernal.
+o [ref]:  Simplify assertion. Thanks to Arturo Bernal.
+o [ref]:  Extract duplicate code. Thanks to Arturo Bernal.
+o [ref]:  Set void return method. Thanks to Arturo Bernal.
+o            Remove unused exception from TextStringBuilder.readFrom(CharBuffer). This preserves binary compatibility but not source compatibility. Thanks to Gary Gregory.
+o            StrBuilder.StrBuilderReader.skip(long): Throw an exception when an implicit narrowing conversion in a compound assignment would result in information loss or a numeric error such as an overflows. Thanks to CodeQL, Gary Gregory.
+o            TextStringBuilder.TextStringBuilderReader.skip(long): Throw an exception when an implicit narrowing conversion in a compound assignment would result in information loss or a numeric error such as an overflows. Thanks to CodeQL, Gary Gregory.
+o [ref]:  TextStringBuilder.equals whatever the capacity is [ref]. Thanks to sebx59.
+o TEXT=212:  A More Efficient Implementation for Calculating Size of Longest Common Subsequence. Thanks to Ali Ghanbari.
+o [ref]:  LookupTranslator returns count of chars consumed, not of codepoints consumed. Thanks to fourAjeff.
+o [ref]:  Use Math.min() call instead of doing it manually. [ref]. Thanks to Arturo Bernal.
+o            TextStringBuilder: Throw OutOfMemoryError instead of NegativeArraySizeException. Thanks to ValentijnvdBeek, Gary Gregory.
+o            TextStringBuilder: Can't grow to sizes up to Integer.MAX_VALUE. Thanks to ValentijnvdBeek, Gary Gregory.
+o            Make default string lookups configurable via system property. Remove dns, url, and script lookups from defaults. If these lookups are required for use in StringSubstitutor.createInterpolator(), they must be enabled via system property. See StringLookupFactory for details.
+
+Changes:
+o            Bump actions/setup-java from v1.4.0 to 3 [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump github/codeql-action from 1 to 2 [ref]. Thanks to Dependabot.
+o            Bump checkstyle from 8.34 to 9.3, [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump spotbugs-maven-plugin from 4.0.0 to 4.7.2.0, [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Gary Gregory, Dependabot.
+o            Bump spotbugs from 4.1.3 to 4.7.2 [ref], 189, [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Gary Gregory, Dependabot.
+o            Bump mockito-inline from 3.4.4 to 4.8.0, [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump junit-jupiter from 5.6.2 to 5.9.1 [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump assertj-core from 3.16.1 to 3.23.1 [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot, Gary Gregory.
+o            Bump commons-io from 2.7 to 2.11.0 [ref] [ref]. Thanks to Dependabot, Gary Gregory.
+o            Bump commons-parent from 51 to 54 [ref], [ref]. Thanks to Dependabot, Gary Gregory.
+o            Bump maven-pmd-plugin from 3.13.0 to 3.19.0 [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump pmd from 6.42.0 to 6.46.0. Thanks to Gary Gregory.
+o            Bump graalvm.version from 20.2.0 to 22.0.0.2 [ref], [ref], [ref], [ref], [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump commons.japicmp.version from 0.14.3 to 0.16.0. Thanks to Gary Gregory.
+o            Bump commons.jacoco.version 0.8.5 to 0.8.8; fixes Java 15 build. Thanks to Gary Gregory.
+o            Bump maven-checkstyle-plugin from 3.1.1 to 3.2.0 [ref], [ref]. Thanks to Dependabot.
+o            Bump commons-lang3 3.11 -> 3.12.0. Thanks to Gary Gregory.
+o            Bump commons.javadoc.version from 3.2.0 to 3.4.1. Thanks to Gary Gregory.
+o            Bump commons.project-info.version from 3.1.0 to 3.1.2. Thanks to Gary Gregory.
+o            Bump jmh.version from 1.32 to 1.35 [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump commons-rng-simple from 1.3 to 1.4 [ref]. Thanks to Dependabot.
+o            Bump taglist-maven-plugin from 2.4 to 3.0.0 [ref]. Thanks to Dependabot.
+o            Bump commons.pmd-impl.version from 6.44.0 to 6.49.0 [ref], [ref], [ref], [ref]. Thanks to Dependabot.
+o            Bump exec-maven-plugin from 3.0.0 to 3.1.0 [ref]. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-text/changes-report.html
+
+For complete information on Apache Commons Text, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Text website:
+
+https://commons.apache.org/proper/commons-text
+
+Download page: https://commons.apache.org/proper/commons-text/download_text.cgi
+
+Have fun!
+-Apache Commons Team
+
+=============================================================================
+
+Apache Commons Text
+Version 1.9
+Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.9 version of Apache Commons Text.
+Commons Text is a set of utility functions and reusable components for the purpose of processing
+and manipulating text that should be of use in a Java environment.
+
+
+Apache Commons Text is a library focused on algorithms working on strings.
+
+Release 1.9. Requires Java 8.
+
+Changes in this version include:
+
+New features:
+o Add StringMatcher.size(). Thanks to Gary Gregory.
+o Refactor TextStringBuilder.readFrom(Readable), extracting readFrom(CharBuffer) and readFrom(Reader). Thanks to Gary Gregory.
+o Add BiStringLookup and implementation BiFunctionStringLookup. Thanks to Gary Gregory.
+o Add org.apache.commons.text.StringSubstitutor.StringSubstitutor(StringSubstitutor). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.TextStringBuilder(CharSequence). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.drainChar(int). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.drainChars(int, int, char[]. int). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.isNotEmpty(). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.isReallocated(). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.readFrom(Reader, int). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.set(String). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.wrap(char[]). Thanks to Gary Gregory.
+o Add org.apache.commons.text.TextStringBuilder.wrap(char[], int). Thanks to Gary Gregory.
+o Add org.apache.commons.text.io.StringSubstitutorReader. Thanks to Gary Gregory.
+o Add org.apache.commons.text.lookup.StringLookupFactory.functionStringLookup(Function<String, V>). Thanks to Gary Gregory.
+o Add org.apache.commons.text.matcher.StringMatcher.isMatch(CharSequence, int). Thanks to Gary Gregory.
+o Add org.apache.commons.text.matcher.StringMatcher.isMatch(CharSequence, int, int, int). Thanks to Gary Gregory.
+o Add org.apache.commons.text.matcher.StringMatcherFactory.andMatcher(StringMatcher...). Thanks to Gary Gregory.
+o Add org.apache.commons.text.matcher.StringMatcherFactory.stringMatcher(char...). Thanks to Gary Gregory.
+
+Fixed Bugs:
+o [ref]:  Removed non-existing parameter from Javadocs and spelled out parameters in throws. Thanks to Mikko Maunu.
+o [ref]:  StringEscapeUtils.unescapeCsv doesn't remove quotes at begin and end of string. Thanks to Yuji Konishi.
+o [ref]:  ScriptStringLookup does not accept ":" [ref]. Thanks to furkilic.
+o [ref]:  StringSubstitutor incorrectly removes some escape characters. Thanks to Gary Gregory.
+o [ref]:  Fix Javadocs [ref]. Thanks to XenoAmess.
+o [ref]:  Fix typos [ref]. Thanks to XenoAmess.
+o [ref]:  Make ConstantStringLookup.constantCache final [ref]. Thanks to XenoAmess.
+o [ref]:  Simplify if in CaseUtils [ref]. Thanks to XenoAmess.
+
+Changes:
+o [javadoc] Fix compiler warnings in Java code example in Javadoc [ref]. Thanks to Johan Hammar.
+o [ref]:  Update from Apache Commons Lang 3.9 to 3.11. Thanks to Gary Gregory.
+o [build] Skip clirr since we use JApiCmp. Thanks to Gary Gregory.
+o [test] junit-jupiter 5.5.1 -> 5.5.2. Thanks to Gary Gregory.
+o [test] org.assertj:assertj-core 3.13.2 -> 3.16.1. Thanks to Gary Gregory.
+o [build] com.puppycrawl.tools:checkstyle 8.23 -> 8.34. Thanks to Gary Gregory.
+o [build] Update JUnit from 5.5.2 to 5.6.2. Thanks to Gary Gregory.
+o [build] commons.jacoco.version 0.8.4 -> 0.8.5. Thanks to Gary Gregory.
+o [build] commons.javadoc.version 3.1.1 -> 3.2.0. Thanks to Gary Gregory.
+o [build] commons.japicmp.version 0.14.1 -> 0.14.3. Thanks to Gary Gregory.
+o [build] checkstyle.plugin.version 3.1.0 -> 3.1.1. Thanks to Gary Gregory.
+o [build] checkstyle.version 8.27 -> 8.33. Thanks to Gary Gregory.
+o [build] org.apache.commons:commons-parent 48 -> 51. Thanks to Gary Gregory.
+o [build] maven-pmd-plugin 3.12.0 -> 3.13.0. Thanks to Gary Gregory.
+o [build] org.mockito 3.3.3 -> 3.4.4. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-text/changes-report.html
+
+For complete information on Apache Commons Text, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Text website:
+
+https://commons.apache.org/proper/commons-text
+
+Download page: https://commons.apache.org/proper/commons-text/download_text.cgi
+
+Have fun!
+-Apache Commons Team
+
+=============================================================================
+
+Apache Commons Text
+Version 1.8
+Release Notes
+
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.8 version of Apache Commons Text.
+Commons Text is a set of utility functions and reusable components for the purpose of processing
+and manipulating text that should be of use in a Java environment.
+
+
+Apache Commons Text is a library focused on algorithms working on strings.
+
+Release 1.8
+
+Changes in this version include:
+
+- New Features
+  o [ref]: Add helper factory method org.apache.commons.text.StringSubstitutor.createInterpolator(). Thanks to Gary Gregory.
+  o [ref]: Add String lookup for host names and IP addresses (DnsStringLookup). Thanks to Gary Gregory.
+    
+- Fixed Bugs
+  o [ref]: commons-text web page missing "RELEASE-NOTES-1.7.txt". Thanks to Larry West.
+  o [ref]: (doc) Fixed wrong value for Jaro-Winkler example [ref]. Thanks to luksan47.
+  o [ref]: StringLookupFactory.addDefaultStringLookups(Map) does not convert keys to lower case. Thanks to Gary Gregory.
+    
+- Changes
+  o Expand Javadoc for StringSubstitutor and friends. Thanks to Gary Gregory.
+  o [site] checkstyle.version 8.21 -> 8.23. Thanks to Gary Gregory.
+    
+
+Historical list of changes: https://commons.apache.org/proper/commons-textchanges-report.html
+
+For complete information on Apache Commons Text, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Text website:
+
+https://commons.apache.org/proper/commons-text
+
+Download it from https://commons.apache.org/proper/commons-text/download_text.cgi
+
+=============================================================================
+
+Apache Commons Text
+Version 1.7
+Release Notes
+
+INTRODUCTION:
+
+This document contains the release notes for the 1.7 version of Apache Commons Text.
+Commons Text is a set of utility functions and reusable components for the purpose of processing
+and manipulating text that should be of use in a Java environment.
+
+Apache Commons Text is a library focused on algorithms working on strings.
+
+Changes in this version include:
+
+New features:
+
+o [ref]:  Add an enum to the lookup package that lists all StringLookups
+o [ref]:  Add a toggle to throw an exception when a variable is unknown in StringSubstitutor Thanks to Jean-Baptiste REICH, Sebb, Don Jeba, Gary Gregory.
+o [ref]:  TextStringBuilder append sub-sequence not consistent with Appendable. Thanks to Neal Johnson, Don Jeba.
+o [ref]:  Fix possible infinite loop in WordUtils.wrap for a regex pattern that would trigger on a match of 0 length Thanks to a contributor.
+o [ref]:  Add a generic IntersectionSimilarity measure
+
+Fixed Bugs:
+
+o [ref]:  WordUtils.wrap must calculate offset increment from wrapOn pattern length Thanks to a contributor.
+o [ref]:  Fix the JaroWinklerSimilarity to use StringUtils.equals to test for CharSequence equality
+o [ref]:  ResourceBundleStringLookup.lookup(String) throws MissingResourceException instead of returning null.
+
+Changes:
+
+o [ref]:  Jaro Winkler Distance refers to similarity Thanks to Sascha Szott.
+o [ref]:  Make prefixSet in LookupTranslator a BitSet Thanks to amirhadadi.
+o [ref]:  Fix the RegexTokenizer to use a static Pattern
+o [ref]:  Remove rounding from JaccardDistance and JaccardSimilarity
+o [ref]:  Update Apache Commons Lang from 3.8.1 to 3.9.
+o Update tests from org.assertj:assertj-core 3.12.1 to 3.12.2.
+o Update site from com.puppycrawl.tools:checkstyle 8.18 to 8.21.
+
+Historical list of changes: https://commons.apache.org/proper/commons-text/changes-report.html
+
+For complete information on Apache Commons Text, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Text website:
+
+https://commons.apache.org/proper/commons-text
+
+Download it from https://commons.apache.org/proper/commons-text/download_text.cgi
+
+=============================================================================
+
+                          Apache Commons Text
+                              Version 1.6
+                             Release Notes
+
+INTRODUCTION
+============
+
+This document contains the release notes for the 1.6 version of Apache Commons
+Text. Commons Text is a set of utility functions and reusable components for
+the purpose of processing and manipulating text that should be of use in a Java
+environment.
+
+This component requires Java 8.
+
+CHANGES
+=======
+
+o [ref]:  Add the resource string bundle string lookup to the default set of lookups
+o [ref]:  Add StringLookupFactory methods for the URL encoder and decoder string lookups
+o [ref]:  org.apache.commons.text.lookup.StringLookupFactory.interpolatorStringLookup() should reuse a singleton instance
+o [ref]:  Add a Base64 encoder string lookup.
+
+Historical list of changes: https://commons.apache.org/proper/commons-text/changes-report.html
+
+For complete information on Apache Commons Text, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Text website:
+
+https://commons.apache.org/proper/commons-text
+
+=============================================================================
+
+                          Apache Commons Text
+                              Version 1.5
+                             Release Notes
+
+INTRODUCTION
+============
+
+This document contains the release notes for the 1.5 version of Apache Commons
+Text. Commons Text is a set of utility functions and reusable components for 
+the purpose of processing and manipulating text that should be of use in a Java
+environment.
+
+This component requires Java 8.
+
+NEW FEATURES
+============
+
+o [ref]:  Add a XML file XPath string lookup.
+o [ref]:  Add a Properties file string lookup.
+o [ref]:  Add a script string lookup.
+o [ref]:  Add a file string lookup.
+o [ref]:  Add a URL string lookup.
+o [ref]:  Add a Base64 string lookup.
+o [ref]:  Add org.apache.commons.text.lookup.StringLookupFactory.resourceBundleStringLookup(String).
+o [ref]:  Add URL encoder and decoder string lookups.
+o [ref]:  Add constant string lookup like the one in Apache Commons Configuration.
+
+FIXED BUGS
+==========
+
+o [ref]:  Improve JaccardSimilarity computational cost Thanks to Nick Wong.
+o [ref]:  JSON escaping incorrect for the delete control character Thanks to Nandor Kollar.
+o [ref]:  Fixes JaroWinklerDistance: Wrong results due to precision of transpositions Thanks to Jan Martin Keil.
+o [ref]:  JaroWinklerDistance: Calculation deviates from definition Thanks to Jan Martin Keil.
+
+CHANGES
+=======
+
+o [ref]:  Update Apache Commons Lang from 3.7 to 3.8.1
+
+=============================================================================
+
+                          Apache Commons Text
+                              Version 1.4
+                             Release Notes
+
+INTRODUCTION
+============
+
+This document contains the release notes for the 1.4 version of Apache Commons
+Text. Commons Text is a set of utility functions and reusable components for 
+the purpose of processing and manipulating text that should be of use in a Java
+environment.
+
+This component requires Java 8.
+
+
+Changes in this version include:
+    
+Fixed Bugs:
+o [ref]:  StringEscapeUtils#unescapeJson does not unescape double quotes and forward slash.
+o [ref]:  Remove mention of SQL escaping from user guide.
+o [ref]:  WordUtils.wrap throws StringIndexOutOfBoundsException when wrapLength is Integer.MAX_VALUE. Thanks to Takanobu Asanuma.
+                
+Changes:
+o [ref]:  Update Java requirement from version 7 to 8. Thanks to pschumacher.
+o [ref]:  Allow full customization with new API org.apache.commons.text.lookup.StringLookupFactory.interpolatorStringLookup(Map<String, StringLookup>, StringLookup, boolean).
+
+=============================================================================
+
+                          Apache Commons Text
+                              Version 1.3
+                             Release Notes
+
+INTRODUCTION
+============
+
+This document contains the release notes for the 1.3 version of Apache Commons
+Text. Commons Text is a set of utility functions and reusable components for 
+the purpose of processing and manipulating text that should be of use in a Java
+environment.
+
+This component requires Java 7.
+
+NEW FEATURES
+=============
+
+o Add Automatic-Module-Name MANIFEST entry for Java 9 compatibility  Issue: [ref]. 
+o Add an interpolator string lookup: StringLookupFactory#interpolatorStringLookup()  Issue: [ref]. 
+o Add a StrSubstitutor replacement based on interfaces: StringSubstitutor  Issue: [ref]. 
+o Add a StrBuilder replacement based on the StringMatcher interface: TextStringBuilder  Issue: [ref]. 
+o Add a StrTokenizer replacement based on the StringMatcher interface: StringTokenizer  Issue: [ref]. 
+o Add a local host string lookup: LocalHostStringLookup  Issue: [ref]. 
+
+FIXED BUGS
+==========
+
+o Build failure with java 9-ea+159  Issue: [ref]. 
+o StrLookup API confusing  Issue: [ref]. 
+
+=============================================================================
+
+                          Apache Commons Text
+                              Version 1.2
+                             Release Notes
+
+INTRODUCTION
+============
+
+This document contains the release notes for the 1.2 version of Apache Commons
+Text. Commons Text is a set of utility functions and reusable components for 
+the purpose of processing and manipulating text that should be of use in a Java
+environment.
+
+This component requires Java 7.
+
+JAVA 9 SUPPORT
+==============
+
+At our time of release of 1.1, our build succeeds with Java 9-ea build 159,
+and we believe all of our features to be Java 9 compatible. However, when we
+run "mvn clean site" we have failures.
+
+NEW FEATURES
+=============
+
+o [ref]:   StrSubstitutor: Ability to turn off substitution in values. Thanks to Ioannis Sermetziadis.
+o [ref]:   RandomStringGenerator able to pass multiple ranges to .withinRange(). Thanks to Amey Jadiye.
+o [ref]:   WordUtils.initials support for UTF-16 surrogate pairs. Thanks to Arun Vinud S S.
+o [ref]:   Add CharacterPredicates for ASCII letters (uppercase/lowercase) and arabic numerals.
+o [ref]:   Added CaseUtils class with camel case conversion support. Thanks to Arun Vinud S S.
+o [ref]:   RandomStringGenerator should be able to generate a String with a random length.
+o [ref]:  Add StrLookup.resourceBundleLookup(ResourceBundle).
+
+FIXED BUGS
+==========
+
+o [ref]:  Exception thrown in ExtendedMessageFormat using quotes with custom registry. Thanks to Benoit Moreau.
+o [ref]:  StringEscapeUtils#UnEscapeJson doesn't recognize escape signs correctly. Thanks to Don Jeba.
+o [ref]:  Typo in LongestCommonSubsequence#logestCommonSubsequence. Thanks to Abrasha.
+
+CHANGES
+=======
+
+o [ref]:  Upversion commons-lang to 3.7.
+o [ref]:   Deprecate isDelimiter and use HashSets for delimiter checks. Thanks to Arun Vinud S S.
+o [ref]:   WordUtils should treat an empty delimiter array as no delimiters. Thanks to Amey Jadiye.
+o [ref]:   Update RandomStringGenerator to accept a list of valid characters. Thanks to Amey Jadiye.
+o [ref]:   Update commons-lang dependency to version 3.6.
+o [ref]:   Document that commons-csv should be used in preference to CsvTranslators. Thanks to Amey Jadiye.
+o [ref]:   NumericEntityUnescaper.options - fix TODO.
+o [ref]:   RandomStringGenerator claims to be immutable, but isn't.
+
+=============================================================================
+
+                        Release Notes for version 1.1
+
+JAVA 9 SUPPORT
+==============
+
+At our time of release of 1.1, our build succeeds with Java 9-ea build 159,
+and we believe all of our features to be Java 9 compatible. However, when we 
+run "mvn clean site" we have failures.
+
+NEW FEATURES
+============
+
+o [ref]:   WordUtils.abbreviate support Thanks to Amey Jadiye.
+o [ref]:   Putting WordUtils back in to the codebase Thanks to Amey Jadiye.
+o [ref]:   Add RandomStringGenerator Thanks to djones.
+o [ref]:   RandomStringGenerator: allow users to provide source of randomness
+             Thanks to Raymond DeCampo.
+                
+FIXED BUGS
+==========
+
+o [ref]:   Correct round issue in Jaro Winkler implementation
+o [ref]:   Similar to [ref], clirr fails site build.
+                
+CHANGES
+=======
+
+o [ref]:   WordUtils should use toXxxxCase(int) rather than toXxxxCase(char) 
+             Thanks to Amey Jadiye.
+
+=============================================================================
+
+                        Release Notes for version 1.0
+
+INCOMPATIBLE CHANGES
+====================
+
+All package names changed from org.apache.commons.text.beta in 1.0-beta-1 to
+org.apache.commons.text in 1.0.
+
+Methods StringEscapeUtils#escapeHtml3Once and StringEscapeUtils#escapeHtml4Once
+have been removed; see [ref]
+
+JAVA 9 SUPPORT
+==============
+
+At our time of release of 1.0, our build succeeds with Java 9-ea build 158,
+and we believe all of our features to be Java 9 compatible. However, when we run
+"mvn clean site" we have failures.
+
+FIXED BUGS
+==========
+
+o [ref]:   Investigate locale issue in ExtendedMessageFormatTest. Thanks to
+             chtompki.
+o [ref]:   Resolve PMD/CMD Violations
+o [ref]:   Fixing the 200 checkstyle errors present in 1.0-beta-1.
+o [ref]:   Mutable fields should be private.
+
+REMOVED
+=======
+
+o [ref]:   Escape HTML characters only once: revert.
+
+=============================================================================
+
+                        Release Notes for version 1.0-beta-1
+
+
+A NOTE ON THE HISTORY OF THE CODE
+=================================
+
+The codebase began in the fall of 2014 as a location for housing algorithms for
+operating on Strings that seemed to have a more complex nature than those which
+would be considered a needed extension to java.lang. Thus, a new component,
+different from Apache Commons Lang was warranted. As the project evolved, it was
+noticed that Commons Lang had considerable more text manipulation tools than
+the average Java application developer would need or even want. So, we have
+decided to move the more esoteric String processing algorithms out of Commons
+Lang into Commons Text.
+
+JAVA 9 SUPPORT
+==============
+
+At our time of release of 1.0-beta-1, our build succeeds with Java 9-ea build 153,
+and we believe all of our features to be Java 9 compatible.
+
+NEW FEATURES
+============
+
+o [ref]:   Move CvsTranslators out of StringEscapeUtils and make them DRY
+             Thanks to Jarek Strzeleck.
+o [ref]:   Escape HTML characters only once Thanks to Sampanna Kahu.
+o [ref]:   Add LCS similarity and distance
+o [ref]:   Add class to generate random strings
+o [ref]:   Add a builder to StringEscapeUtils
+o [ref]:   Add shell/XSI escape/unescape support
+o TEXT-2:    Add Jaccard Index and Jaccard Distance Thanks to Don Jeba.
+o [ref]:   Move org.apache.commons.lang3.StringEscapeUtils.java into text
+o [ref]:   Moving from commons-lang, the package org.apache.commons.lang3.text
+o [ref]:   A more complex Levenshtein distance Thanks to Don Jeba.
+o [ref]:   Add coveralls and Travis.ci integration
+o [ref]:   Add alphabet converter Thanks to Eyal Allweil.
+o [ref]:   Create Commons Text logo
+o TEXT-7:    Write user guide
+o [ref]:   Human name parser
+o TEXT-3:    Add Cosine Similarity and Cosine Distance
+o TEXT-4:    Port Myers algorithm from [collections]
+o TEXT-1:    Add Hamming distance
+o TEXT-9:    Incorporate String algorithms from Commons Lang Thanks to britter.
+
+FIXED BUGS
+==========
+
+Note. We recognize the curiosity of a new component having "fixed bugs," but a
+considerable number of files were migrated over from Commons Lang, some of which
+needed fixes.
+
+o [ref]:   Incorporate suggestions from RC2 into 1.0 release.
+o [ref]:   Upgrading Jacoco for Java 9-ea compatibility. Thanks to Lee Adcock.
+o [ref]:   Possible attacks through StringEscapeUtils.escapeEcmaScrip better
+             javadoc
+o [ref]:   Global vs local source of randomness
+o [ref]:   Fluent API in "RandomStringBuilder"
+o [ref]:   Fix JaroWinklerDistance in the manner of [ref]
+o [ref]:   Unfinished class Javadoc for CosineDistance
+o [ref]:   LevenshteinDistance reduce memory consumption
+o TEXT-5:    IP clearance for the names package
+o [ref]:   Work on the string metric, distance, and similarity definitions for
+             the project
+o [ref]:   Create StringDistanceFrom class that contains a StringMetric and
+             the "left" side string. This would have a method that accepts the
+             "right" side string to test. Thanks to Jonathan baker.
+o TEXT-8:    Change (R) StringMetric.compare(CS left, CS right) to "apply" so
+             that it is consistent with BiFunction. Thanks to Jonathan Baker.
+o TEXT-6:    Allow extra information (e.g. Levenshtein threshold) to be stored
+             as (final) fields in the StringMetric instance. Thanks to Jonathan
+             Baker.
+
+CHANGES
+=======
+
+o [ref]:   Naming packages org.apache.commons.text.beta Thanks to Lee Adcock.
+o [ref]:   Refactor EntityArrays to have unmodifiableMaps in leu of String[][]
+o [ref]:   Prepare site for 1.0 release
+o [ref]:   Upgrade from commons-parent version 41 to version 42
+o [ref]:   Consolidating since tags at 1.0, removing deprecated methods
+o [ref]:   Improve HumanNameParser
+
+REMOVED
+=======
+
+o [ref]:   Remove WordUtils to be added back in an upcoming 1.X release
+o [ref]:   Remove RandomStringGenerator to be added back in the 1.1 release
+o [ref]:   Remove org.apache.commons.text.names, for later release than 1.0
+
+
+Historical list of changes: https://commons.apache.org/text/changes-report.html
+
+For complete information on Apache Commons Text, including instructions on how
+to submit bug reports, patches, or suggestions for improvement, see the Apache
+Apache Commons Text website:
+
+https://commons.apache.org/text/
+
+Have fun!
+-Apache Commons Text team
