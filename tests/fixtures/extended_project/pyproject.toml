@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "extended-project"
+version = "1.2.3"
+description = "Some description."
+authors = [
+    "Sébastien Eustace <developer@example.com>"
+]
+license = "MIT"
+
+readme = "README.rst"
+
+homepage = "https://python-poetry.org"
+repository = "https://code.example.com/python-poetry/poetry"
+documentation = "https://python-poetry.org/docs"
+
+keywords = ["packaging", "dependency", "poetry"]
+
+classifiers = [
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[tool.poetry.build]
+script = "build.py"
+generate-setup-file = true
+
+# Requirements
+[tool.poetry.dependencies]
+python = "^3.7"
