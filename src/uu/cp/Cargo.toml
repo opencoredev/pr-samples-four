@@ -1,0 +1,48 @@
+[package]
+name = "uu_cp"
+version = "0.0.24"
+authors = [
+  "Jordy Dickinson <developer@example.com>",
+  "Joshua S. Miller <developer@example.com>",
+  "uutils developers",
+]
+license = "MIT"
+description = "cp ~ (uutils) copy SOURCE to DESTINATION"
+
+homepage = "https://code.example.com/uutils/coreutils"
+repository = "https://code.example.com/uutils/coreutils/tree/main/src/uu/cp"
+keywords = ["coreutils", "uutils", "cross-platform", "cli", "utility"]
+categories = ["command-line-utilities"]
+edition = "2021"
+
+[lib]
+path = "src/cp.rs"
+
+[dependencies]
+clap = { workspace = true }
+filetime = { workspace = true }
+libc = { workspace = true }
+quick-error = { workspace = true }
+selinux = { workspace = true, optional = true }
+uucore = { workspace = true, features = [
+  "backup-control",
+  "entries",
+  "fs",
+  "perms",
+  "mode",
+  "update-control",
+] }
+walkdir = { workspace = true }
+indicatif = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+xattr = { workspace = true }
+exacl = { workspace = true, optional = true }
+
+[[bin]]
+name = "cp"
+path = "src/main.rs"
+
+[features]
+feat_selinux = ["selinux"]
+feat_acl = ["exacl"]
