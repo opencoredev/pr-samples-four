@@ -1,0 +1,13 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: validInnerUsed.js
+snapshot_kind: text
+---
+# Input
+```js
+// https://code.example.com/ref
+
+const tid = setInterval(() => {
+    clearInterval(tid);
+});
+```

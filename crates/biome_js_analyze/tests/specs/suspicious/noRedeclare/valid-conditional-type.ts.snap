@@ -1,0 +1,9 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: valid-conditional-type.ts
+---
+# Input
+```ts
+// Issue https://code.example.com/ref
+type Test<T> = T extends Array<infer U> ? true : false
+```

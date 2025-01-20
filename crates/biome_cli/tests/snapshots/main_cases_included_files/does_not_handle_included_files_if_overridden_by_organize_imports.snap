@@ -1,0 +1,34 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: content
+snapshot_kind: text
+---
+## `biome.json`
+
+```json
+{
+  "formatter": { "enabled": false },
+  "linter": { "enabled": false },
+  "assist": { "include": ["test.js", "test2.js"], "ignore": ["test.js"] }
+}
+```
+
+## `test.js`
+
+```js
+import * as something from "../something";
+import { lorem, foom, bar } from "foo";
+```
+
+## `test2.js`
+
+```js
+import { bar, foom, lorem } from "foo";
+import * as something from "../something";
+```
+
+# Emitted Messages
+
+```block
+Checked 1 file in <TIME>. Fixed 1 file.
+```

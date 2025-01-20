@@ -1,0 +1,50 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: content
+---
+## `biome.json`
+
+```json
+{
+  "overrides": [
+    {
+      "include": ["test.js"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noDebugger": "off"
+          }
+        }
+      }
+    },
+    {
+      "include": ["test2.js"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useSimpleNumberKeys": "error"
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+## `test.js`
+
+```js
+debugger
+```
+
+## `test2.js`
+
+```js
+({ 1: 1 });
+```
+
+# Emitted Messages
+
+```block
+Checked 2 files in <TIME>. Fixed 1 file.
+```
