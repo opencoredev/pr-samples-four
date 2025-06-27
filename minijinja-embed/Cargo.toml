@@ -1,0 +1,15 @@
+[package]
+name = "minijinja-embed"
+version = "2.10.2"
+edition = "2018"
+license = "Apache-2.0"
+authors = ["Armin Ronacher <developer@example.com>"]
+description = "template embedding support for MiniJinja"
+homepage = "https://code.example.com/mitsuhiko/minijinja"
+repository = "https://code.example.com/mitsuhiko/minijinja"
+keywords = ["jinja", "jinja2", "templates", "autoreload"]
+readme = "README.md"
+rust-version = "1.70"
+
+[package.metadata.docs.rs]
+rustdoc-args = ["--cfg", "docsrs", "--html-in-header", "doc-header.html"]

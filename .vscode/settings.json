@@ -1,0 +1,6 @@
+{
+    "rust-analyzer.cargo.allFeatures": true,
+    "python.formatting.provider": "black",
+    "python.REPL.enableREPLSmartSend": false,
+    "rust-analyzer.check.command": "clippy"
+}
