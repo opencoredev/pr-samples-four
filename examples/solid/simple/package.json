@@ -1,0 +1,21 @@
+{
+  "name": "@tanstack/query-example-solid-simple",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/solid-query": "^5.85.7",
+    "@tanstack/solid-query-devtools": "^5.85.7",
+    "solid-js": "^1.9.7"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-plugin-query": "^5.83.1",
+    "typescript": "5.8.3",
+    "vite": "^6.2.4",
+    "vite-plugin-solid": "^2.11.6"
+  }
+}
