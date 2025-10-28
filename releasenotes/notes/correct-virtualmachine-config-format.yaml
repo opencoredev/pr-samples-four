@@ -1,0 +1,15 @@
+apiVersion: release-notes/v2
+
+kind: bug-fix
+
+area: istioctl
+
+issue:
+
+- https://code.example.com/ref
+
+releaseNotes:
+
+- |
+
+  **Fixed** correct error format after json marshal in virtual machine config

@@ -1,0 +1,13 @@
+apiVersion: release-notes/v2
+
+kind: bug-fix
+
+area: istioctl
+
+issue:
+  - https://code.example.com/ref
+
+releaseNotes:
+  - |
+    **Fixed** an issue where `istioctl analyze` reported errors for empty file resource blocks.
+

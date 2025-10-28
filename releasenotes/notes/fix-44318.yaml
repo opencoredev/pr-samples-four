@@ -1,0 +1,8 @@
+apiVersion: release-notes/v2
+kind: bug-fix
+area: istioctl
+issue:
+  - https://code.example.com/ref
+releaseNotes:
+  - |-
+    **Fixed** `istioctl analyze` to prevent panic when the server port in Gateway is nil.

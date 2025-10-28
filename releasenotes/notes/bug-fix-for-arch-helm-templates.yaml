@@ -1,0 +1,10 @@
+apiVersion: release-notes/v2
+kind: bug-fix
+area: installation
+
+issue:
+  - https://code.example.com/ref
+
+releaseNotes:
+- |
+  **Fixed** an issue preventing the istio ingress/egress gateway from matching any nodes

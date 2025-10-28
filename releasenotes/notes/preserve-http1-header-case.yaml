@@ -1,0 +1,8 @@
+apiVersion: release-notes/v2
+kind: feature
+area: traffic-management
+issue:
+  - https://code.example.com/ref
+releaseNotes:
+  - |
+    **Added** support to preserve the original case of HTTP/1.x headers.
