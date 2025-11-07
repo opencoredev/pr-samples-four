@@ -1,0 +1,309 @@
+# Changelog
+
+All notable changes to this package will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0).
+
+
+
+
+## [0.93.0] - 2025-09-28
+
+### 🚀 Features
+
+- 1521a1f data_structures: Add `Stack::clear` ([ref]) (sapphi-red)
+
+
+
+## [0.91.0] - 2025-09-22
+
+### 🚀 Features
+
+- f8feed1 data_structures: Add `advance_to_end` method to `SliceIter` trait ([ref]) (overlookmotel)
+
+### 💼 Other
+
+- fb347da crates: V0.91.0 ([ref]) (Boshen)
+
+
+## [0.91.0] - 2025-09-21
+
+### 🚀 Features
+
+- f8feed1 data_structures: Add `advance_to_end` method to `SliceIter` trait ([ref]) (overlookmotel)
+
+
+
+
+## [0.88.0] - 2025-09-15
+
+### 💥 BREAKING CHANGES
+
+- e433633 data_structures: [**BREAKING**] Make `NonEmptyStack::is_empty` a compile-time error ([ref]) (overlookmotel)
+
+### 🚀 Features
+
+- 1a58e99 data_structures: Add `is_exhausted` method to `NonEmptyStack` and `SparseStack` ([ref]) (overlookmotel)
+- 2db32eb data_structures: Add `boxed_slice!` and `boxed_array!` macros ([ref]) (overlookmotel)
+
+
+## [0.87.0] - 2025-09-08
+
+### 🐛 Bug Fixes
+
+- 34d3cde rust: Fix clippy issues ([ref]) (Boshen)
+
+
+## [0.86.0] - 2025-08-31
+
+### 💥 BREAKING CHANGES
+
+- edeebc6 data_structures: [**BREAKING**] Rename `SliceIterExt` to `SliceIter` ([ref]) (overlookmotel)
+
+### 🚀 Features
+
+- d0479e9 data_structures: Add `as_mut_slice` method to `IterMut` via `SliceIterMutExt` trait ([ref]) (overlookmotel)
+- 5b139aa data_structures: Add `ptr` and `end_ptr` methods to `SliceIterExt` ([ref]) (overlookmotel)
+- d8b027f data_structures: Add `SliceIterExt::peek` method ([ref]) (overlookmotel)
+
+### 🚜 Refactor
+
+- 51919c2 data_structures: Rename lifetime in `SliceIterExt` ([ref]) (overlookmotel)
+
+### ⚡ Performance
+
+- 475205f data_structures: Reduce `IterMut::advance_unchecked` to 1 instruction ([ref]) (overlookmotel)
+
+
+
+
+
+
+
+
+## [0.82.0] - 2025-08-12
+
+### 💥 BREAKING CHANGES
+
+- 128b527 data_structures: [**BREAKING**] Remove `PointerExt` trait ([ref]) (overlookmotel)
+
+### 📚 Documentation
+
+- bb7838d data_structures: Add stacks to README ([ref]) (overlookmotel)
+
+
+## [0.81.0] - 2025-08-06
+
+### ⚡ Performance
+
+- e8ac1a5 codegen: Write indent in chunks of 32 bytes ([ref]) (overlookmotel)
+
+
+## [0.80.0] - 2025-08-03
+
+### 🚀 Features
+
+- af4d558 codegen: Add options to control indentation ([ref]) (Copilot)
+
+### 📚 Documentation
+
+- 45e2fe8 rust: Fix typos and grammar mistakes in Rust documentation comments ([ref]) (Copilot)
+- de1de35 rust: Add comprehensive README.md documentation for all Rust crates ([ref]) (Copilot)
+
+
+
+
+
+
+
+## [0.77.1] - 2025-07-16
+
+### 🚀 Features
+
+- 7cb4d22 data_structures: `SliceIterExt` extension trait ([ref]) (overlookmotel)
+
+
+
+
+
+
+
+
+
+
+# Changelog
+
+All notable changes to this package will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project does not adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) until v1.0.0.
+
+## [0.71.0] - 2025-05-20
+
+- 5d9344f rust: [**BREAKING**] Clippy avoid-breaking-exported-api = false ([ref]) (Boshen)
+
+### Features
+
+- c79a7d0 data_structures: Introduce `PointerExt` trait ([ref]) (overlookmotel)
+
+### Performance
+
+- f8fac4e data_structures: Inline all methods in `PointerExt` ([ref]) (overlookmotel)
+
+### Refactor
+
+- bb8bde3 various: Update macros to use `expr` fragment specifier ([ref]) (overlookmotel)
+
+## [0.69.0] - 2025-05-09
+
+### Features
+
+- 05bf1be data_structures: Add `InlineString::as_mut_str` method ([ref]) (overlookmotel)
+
+### Performance
+
+- 2d4b8c9 data_structures: Optimize `InlineString` ([ref]) (overlookmotel)
+
+## [0.61.0] - 2025-03-20
+
+### Features
+
+- 38ad787 data_structures: Add `assert_unchecked!` macro ([ref]) (overlookmotel)
+
+### Testing
+
+- 9314147 data_structures: Enable doc tests for `oxc_data_structures` crate ([ref]) (overlookmotel)
+
+## [0.60.0] - 2025-03-18
+
+- b3ce925 data_structures: [**BREAKING**] Put all parts behind features ([ref]) (overlookmotel)
+
+### Features
+
+
+## [0.55.0] - 2025-03-05
+
+### Features
+
+- 29041fb data_structures: Move `InlineString` into `oxc_data_structures` crate ([ref]) (overlookmotel)
+
+## [0.53.0] - 2025-02-26
+
+### Features
+
+- f21740e data_structures: Add `CodeBuffer::print_bytes_iter_unchecked` method ([ref]) (overlookmotel)
+
+### Bug Fixes
+
+- 54d59f1 data_structures: Stack types correctly report allocation size if allocation failure during grow ([ref]) (overlookmotel)
+
+### Documentation
+
+- 8bd3e39 data_structures: Uppercase SAFETY comments ([ref]) (overlookmotel)
+
+### Refactor
+
+- 9d98444 codegen, data_structures: Move `CodeBuffer` into `oxc_data_structures` crate ([ref]) (overlookmotel)
+- 6a4e892 data_structures: Add debug assertion to `CodeBuffer::peek_nth_char_back` and improve safety docs ([ref]) (overlookmotel)
+- fc46218 data_structures: `CodeBuffer::print_str` use `Vec::extend_from_slice` ([ref]) (overlookmotel)
+- 690bae5 data_structures: Stack types const assert `T` is not zero-size type ([ref]) (overlookmotel)
+- 10ba2ea data_structures: Reduce scope of `unsafe` blocks ([ref]) (overlookmotel)
+- beb8382 data_structures: `CodeBuffer::print_bytes_unchecked` take a byte slice ([ref]) (overlookmotel)
+
+## [0.49.0] - 2025-02-10
+
+- bec8fee data_structures: [**BREAKING**] Rename `Stack::last_unchecked_mut` method ([ref]) (overlookmotel)
+
+### Features
+
+- 0a74cf5 data_structures: Add `first` and `first_mut` methods to stack types ([ref]) (overlookmotel)
+
+### Documentation
+
+- f6b6e70 data_structures: Correct doc comments for `SparseStack` ([ref]) (overlookmotel)
+
+### Refactor
+
+
+### Testing
+
+- 2d06260 data_structures: Add tests for `NonEmptyStack::as_slice` and `as_slice_mut` ([ref]) (overlookmotel)
+
+## [0.45.0] - 2025-01-11
+
+### Documentation
+
+- e0a09ab data_structures: Improve docs for stack types ([ref]) (overlookmotel)
+
+### Refactor
+
+- 9c1844a data_structures: Remove `NonNull` shim ([ref]) (overlookmotel)
+
+## [0.42.0] - 2024-12-18
+
+### Features
+
+- 46e2e27 data_structures: Implement `Default` for `NonEmptyStack` ([ref]) (overlookmotel)
+
+### Styling
+
+- fb897f6 data_structures: Add line break ([ref]) (overlookmotel)
+- 7fb9d47 rust: `cargo +nightly fmt` ([ref]) (Boshen)
+
+## [0.40.0] - 2024-12-10
+
+### Features
+
+- cf2ee06 data_structures: Add rope ([ref]) (Boshen)
+
+### Styling
+
+- e97a954 data_structures: Line breaks ([ref]) (overlookmotel)
+
+## [0.39.0] - 2024-12-04
+
+### Features
+
+- defaf4b data_structures: Add `SparseStack::last_mut` method ([ref]) (overlookmotel)
+
+## [0.37.0] - 2024-11-21
+
+### Features
+
+- d135d3e data_structures: Add methods to `SparseStack` ([ref]) (overlookmotel)
+
+## [0.35.0] - 2024-11-04
+
+### Performance
+
+- c58ec89 data_structures: Optimize `NonEmptyStack::pop` ([ref]) (overlookmotel)
+
+### Refactor
+
+- b021147 data_structures: Make all methods of `NonNull` shim `#[inline(always)]` ([ref]) (overlookmotel)
+- fb1710a data_structures: Add `#[repr(transparent)]` to `NonNull` shim ([ref]) (overlookmotel)
+- f1fc8db data_structures: Add `read` method to `NonNull` shim ([ref]) (overlookmotel)
+
+## [0.32.0] - 2024-10-19
+
+### Bug Fixes
+
+- 7cc05f1 data_structures: Fix compilation failure on older Rust versions ([ref]) (overlookmotel)
+
+### Documentation
+
+- de22b81 data-structures: Enable lint warnings on missing docs, and add missing doc comments ([ref]) (DonIsaac)
+
+## [0.31.0] - 2024-10-08
+
+### Features
+
+- 7566c2d data_structures: Add `as_slice` + `as_mut_slice` methods to stacks ([ref]) (overlookmotel)
+- c3c3447 data_structures: Add `oxc_data_structures` crate; add stack ([ref]) (Boshen)
+
+### Refactor
+
+- cc57541 data_structures: `NonEmptyStack::len` hint that `len` is never 0 ([ref]) (overlookmotel)
+- 147a5d5 data_structures: Remove `is_empty` methods for non-empty stacks ([ref]) (overlookmotel)
+- 61805fd data_structures: Add debug assertion to `SparseStack` ([ref]) (overlookmotel)
+- dbfa0bc data_structures: Add `len` method to `StackCommon` trait ([ref]) (overlookmotel)
+

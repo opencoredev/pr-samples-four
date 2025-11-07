@@ -1,0 +1,37 @@
+{
+  "name": "oxfmt",
+  "version": "0.11.0",
+  "type": "module",
+  "description": "Formatter for the JavaScript Oxidation Compiler",
+  "keywords": [],
+  "author": "Boshen and oxc contributors",
+  "license": "MIT",
+  "homepage": "https://oxc.rs",
+  "bugs": "https://code.example.com/ref",
+  "repository": {
+    "type": "git",
+    "url": "https://code.example.com/oxc-project/oxc",
+    "directory": "npm/oxfmt"
+  },
+  "main": "dist/index.js",
+  "bin": {
+    "oxfmt": "bin/oxfmt"
+  },
+  "types": "dist/index.d.ts",
+  "funding": {
+    "url": "https://github.com/sponsors/Boshen"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "prettier": "3.6.2",
+    "@prettier/sync": "0.6.1"
+  },
+  "files": [
+    "bin/oxfmt",
+    "configuration_schema.json",
+    "dist",
+    "README.md"
+  ]
+}
