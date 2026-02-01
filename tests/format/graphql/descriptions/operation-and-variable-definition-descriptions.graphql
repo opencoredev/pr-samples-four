@@ -1,0 +1,11 @@
+# https://code.example.com/ref
+
+"Operation description"
+query myQuery(
+  "Variable a description"
+  $a: Int,
+  """Variable b\nmultiline description"""
+  $b: String
+) {
+  field(a: $a, b: $b)
+}

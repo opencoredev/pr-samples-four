@@ -1,0 +1,53 @@
+<!--
+from
+https://code.example.com/ref
+https://code.example.com/ref
+-->
+
+@let foo = 123 + 456;
+
+@let               foo       =          123 + 456;
+@let foo=123 + 456;
+@let foo =123 + 456;
+@let foo=   123 + 456;
+
+@let
+foo = 123;
+@let    
+foo = 123;
+@let    
+              foo = 123;
+@let foo
+= 123;
+@let foo
+       = 123;
+@let foo   
+   = 123;
+@let  
+   foo   
+      = 123;
+
+@let foo = 
+123 + 
+ 456 + 
+ 789
+ ;
+
+@defer {@let foo = 123 + 456;}
+
+@let foo = 'a; b';
+@let foo = "';'";
+
+@let foo = '\';\'' + "\",";
+
+@let foo = fn(a, b) + fn2(c, d, e);
+
+@let foo = [1, 2, 3];
+
+@let foo = [0, [foo[1]], 3];
+
+@let foo = {a: 1, b: {c: something + 2}};
+@let foo = {};
+@let foo = {foo: ";"};
+
+@let foo = fn({a: 1, b: [otherFn([{c: ";"}], 321, {d: [',']})]});

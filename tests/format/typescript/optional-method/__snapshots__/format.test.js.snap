@@ -1,0 +1,36 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`optional-method.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+// [ref]
+
+class Foo {
+  [bar.bar]?() {}
+}
+
+// https://code.example.com/ref
+const s = Symbol();
+class A {
+  protected [s]?() {
+
+  }
+}
+
+=====================================output=====================================
+// [ref]
+
+class Foo {
+  [bar.bar]?() {}
+}
+
+// https://code.example.com/ref
+const s = Symbol();
+class A {
+  protected [s]?() {}
+}
+
+================================================================================
+`;

@@ -1,0 +1,3 @@
+# https://code.example.com/ref
+
+"Fragment description" fragment Foo on Bar { baz }

@@ -1,0 +1,24 @@
+{
+  "name": "@prettier/plugin-oxc",
+  "version": "0.1.3",
+  "description": "Prettier Oxc plugin.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "browser": "./index.browser.mjs",
+      "default": "./index.mjs"
+    },
+    "./*": "./*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://code.example.com/prettier/prettier.git",
+    "directory": "packages/plugin-oxc"
+  },
+  "funding": "https://code.example.com/prettier/prettier?sponsor=1",
+  "homepage": "https://code.example.com/prettier/prettier/tree/main/packages/plugin-oxc",
+  "author": "fisker Cheung <developer@example.com>",
+  "license": "MIT",
+  "sideEffects": false
+}
