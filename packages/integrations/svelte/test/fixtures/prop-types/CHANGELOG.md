@@ -1,0 +1,9 @@
+# svelte-prop-types
+
+## 0.0.2
+
+### Patch Changes
+
+- Updated dependencies [[`504333c`]([ref]), [`0bc5715`]([ref]), [`b2222fc`]([ref]), [`394ff79`]([ref]), [`3277927`]([ref]), [`3277927`]([ref]), [`2637ed1`]([ref]), [`2fc7ce9`]([ref]), [`1b5a234`]([ref]), [`eaf70fa`]([ref]), [`558b301`]([ref]), [`ba08e35`]([ref]), [`ae837db`]([ref]), [`dbbf10e`]([ref]), [`4e8ad9a`]([ref]), [`9838049`]([ref]), [`0e5478d`]([ref]), [`80f9f1d`]([ref]), [`8ae6b46`]([ref]), [`cfccafa`]([ref]), [`dbbf10e`]([ref]), [`0b4dc3a`]([ref]), [`30ef3cb`]([ref]), [`312ab49`]([ref]), [`e294953`]([ref]), [`750b4db`]([ref])]:
+  - astro@7.3.3
+  - @astrojs/svelte@9.0.1
