@@ -1,0 +1,3 @@
+# Source install of cassandra-driver is broken in setuptools >=82.0.0, see
+# https://code.example.com/ref
+setuptools<82.0.0
