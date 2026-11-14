@@ -1,0 +1,24 @@
+A subset of lib2to3 taken from Python 3.7.0b2. Commit hash:
+9c17e3a1987004b8bcfbe423953aad84493a7984
+
+Reasons for forking:
+
+- consistent handling of f-strings for users of Python < 3.6.2
+- backport of [ref] that fixes parsing files with trailing commas after \*args and
+  \*\*kwargs
+- backport of [ref] that restores the ability to reformat legacy usage of `async`
+- support all types of string literals
+- better ability to debug (better reprs)
+- INDENT and DEDENT don't hold whitespace and comment prefixes
+- ability to Cythonize
+
+Change Log:
+
+- Changes default logger used by Driver
+- Backported the following upstream parser changes:
+  - "bpo-42381: Allow walrus in set literals and set comprehensions ([ref])"
+    [ref]
+  - "bpo-42316: Allow unparenthesized walrus operator in indexes ([ref])"
+    [ref]
+- Tweaks to help mypyc compile faster code (including inlining type information,
+  "Final-ing", etc.)
